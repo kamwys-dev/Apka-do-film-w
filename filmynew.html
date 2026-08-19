@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Filmy">
+<title>Rekomendacje filmowe</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: #0a0a0a; color: #e8e8e8;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 24px 16px 60px; min-height: 100vh;
+  }
+
+  header { margin-bottom: 20px; }
+  .header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  header p { font-size: 11px; letter-spacing: 3px; color: #555; text-transform: uppercase; margin-bottom: 4px; }
+  header h1 { font-size: clamp(26px,7vw,48px); font-weight: 800; letter-spacing: -1px; line-height: 1; }
+  .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; margin-top: 2px; }
+  .update-btn {
+    background: #161616; border: 1px solid #2a2a2a; color: #777;
+    font-size: 11px; padding: 6px 12px; border-radius: 2px; cursor: pointer;
+    letter-spacing: 0.5px; white-space: nowrap;
+  }
+  .last-updated { font-size: 10px; color: #444; letter-spacing: 0.5px; }
+
+  .nav { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 24px; }
+  .nav button {
+    background: #161616; color: #888; border: 1px solid #222;
+    padding: 7px 12px; border-radius: 2px; cursor: pointer;
+    font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .nav button.active { background: #e8c84a; color: #000; border-color: #e8c84a; }
+  .nav button span { opacity: 0.6; font-size: 10px; margin-left: 4px; }
+
+  .genre { margin-bottom: 40px; }
+  .genre-header {
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid #1a1a1a; padding-bottom: 10px; margin-bottom: 12px;
+  }
+  .genre-bar { width: 3px; height: 20px; border-radius: 1px; flex-shrink: 0; }
+  .genre-title { font-size: 17px; font-weight: 700; }
+  .genre-stats { font-size: 11px; color: #555; margin-left: auto; }
+
+  .film {
+    display: grid; grid-template-columns: 22px 1fr;
+    gap: 12px; padding: 12px 14px; margin-bottom: 5px;
+    background: #141414; border: 1px solid #1e1e1e;
+    border-radius: 2px; cursor: pointer;
+    -webkit-user-select: none; user-select: none; transition: opacity 0.2s;
+  }
+  .film:active { opacity: 0.6; }
+  .checkbox {
+    width: 18px; height: 18px; margin-top: 2px;
+    border: 1.5px solid #333; border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 11px; font-weight: 800;
+  }
+  .film-title { font-weight: 600; font-size: 14px; }
+  .film-meta { font-size: 11px; color: #555; margin-top: 2px; }
+  .film-note { font-size: 12px; color: #777; margin-top: 4px; line-height: 1.5; }
+  .badge {
+    display: inline-block; font-size: 10px; border: 1px solid;
+    padding: 1px 6px; border-radius: 2px; letter-spacing: 0.5px; margin-left: 6px; vertical-align: middle;
+  }
+  .vod-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; align-items: center; }
+  .vod-btn {
+    display: inline-flex; align-items: center; font-size: 11px; font-weight: 600;
+    padding: 3px 8px; border-radius: 3px; border: none; cursor: pointer;
+    text-decoration: none; letter-spacing: 0.3px;
+  }
+  .vod-loading { font-size: 11px; color: #555; font-style: italic; }
+  .vod-none { font-size: 11px; color: #383838; }
+  .empty { font-size: 12px; color: #444; text-align: center; padding: 14px; border: 1px dashed #222; border-radius: 2px; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85); z-index: 100;
+    align-items: flex-end; justify-content: center;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: #111; border: 1px solid #222; border-radius: 12px 12px 0 0;
+    padding: 28px 24px 40px; width: 100%; max-width: 480px;
+  }
+  .modal h2 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .modal p { color: #666; font-size: 13px; line-height: 1.6; margin-bottom: 20px; }
+  .modal-steps { margin-bottom: 24px; }
+  .modal-step { display: flex; gap: 12px; margin-bottom: 12px; align-items: flex-start; }
+  .step-num {
+    width: 22px; height: 22px; background: #e8c84a; color: #000;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; flex-shrink: 0; margin-top: 1px;
+  }
+  .step-text { font-size: 13px; color: #aaa; line-height: 1.5; }
+  .step-text a { color: #e8c84a; text-decoration: none; }
+  .upload-area {
+    border: 2px dashed #2a2a2a; border-radius: 6px;
+    padding: 24px; text-align: center; cursor: pointer; margin-bottom: 16px;
+  }
+  .upload-area:active { border-color: #e8c84a; }
+  .upload-area input { display: none; }
+  .upload-area .u-icon { font-size: 28px; margin-bottom: 8px; }
+  .upload-area .u-label { font-size: 14px; font-weight: 600; color: #777; }
+  .upload-area .u-sub { font-size: 12px; color: #444; margin-top: 3px; }
+  .modal-cancel {
+    width: 100%; background: none; border: 1px solid #222; color: #666;
+    padding: 12px; border-radius: 4px; cursor: pointer; font-size: 14px;
+  }
+
+  /* generating state */
+  .generating { display: none; text-align: center; padding: 32px 0; }
+  .generating.active { display: block; }
+  .gen-spinner {
+    width: 40px; height: 40px; border: 3px solid #1a1a1a;
+    border-top-color: #e8c84a; border-radius: 50%;
+    animation: spin 0.8s linear infinite; margin: 0 auto 16px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .gen-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .gen-sub { color: #666; font-size: 13px; }
+  .gen-progress { margin-top: 12px; font-size: 12px; color: #555; min-height: 18px; }
+  .modal-form { transition: opacity 0.2s; }
+  .modal-form.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <p id="header-sub">157 ocen IMDb</p>
+      <h1>Rekomendacje</h1>
+    </div>
+    <div class="header-right">
+      <button class="update-btn" onclick="openModal()">↑ Aktualizuj listę</button>
+      <span class="last-updated" id="last-updated"></span>
+    </div>
+  </div>
+</header>
+
+<div class="nav" id="nav"></div>
+<div id="genres"></div>
+
+<!-- UPDATE MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-form" id="modal-form">
+      <h2>Aktualizuj oceny</h2>
+      <p>Wgraj nowy plik z IMDb — AI przeanalizuje Twój aktualny gust i wygeneruje świeże rekomendacje.</p>
+      <div class="modal-steps">
+        <div class="modal-step">
+          <div class="step-num">1</div>
+          <div class="step-text">Wejdź na <a href="https://www.imdb.com/list/ratings" target="_blank">imdb.com</a> → Your Ratings</div>
+        </div>
+        <div class="modal-step">
+          <div class="step-num">2</div>
+          <div class="step-text">Kliknij ··· → <strong>Export</strong> → pobierz plik CSV</div>
+        </div>
+        <div class="modal-step">
+          <div class="step-num">3</div>
+          <div class="step-text">Wgraj go poniżej</div>
+        </div>
+      </div>
+      <div class="upload-area" onclick="document.getElementById('csv-input').click()">
+        <input type="file" id="csv-input" accept=".csv">
+        <div class="u-icon">📂</div>
+        <div class="u-label">Wybierz plik ratings.csv</div>
+        <div class="u-sub">z IMDb → Your Ratings → Export</div>
+      </div>
+      <button class="modal-cancel" onclick="closeModal()">Anuluj</button>
+    </div>
+    <div class="generating" id="generating">
+      <div class="gen-spinner"></div>
+      <div class="gen-title">Generuję rekomendacje…</div>
+      <div class="gen-sub">AI analizuje Twój gust</div>
+      <div class="gen-progress" id="gen-progress"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── HARDCODED DEFAULT RECS ──
+const DEFAULT_RECS = {
+  WAR: { label: "War", films: [
+    { title: "Das Boot", year: 1981, director: "Wolfgang Petersen", note: "Klaustrofobiczny thriller z okrętu podwodnego — podobna intensywność co Full Metal Jacket" },
+    { title: "Come and See", year: 1985, director: "Elem Klimov", note: "Najbardziej brutalne kino wojenne jakie powstało — radziecki film o inwazji na Białoruś" },
+    { title: "Letters from Iwo Jima", year: 2006, director: "Clint Eastwood", note: "Perspektywa japońska II WŚ — te same walory co Saving Private Ryan z innego kąta" },
+    { title: "Dunkirk", year: 2017, director: "Christopher Nolan", note: "Skoro masz Oppenheimer i The Dark Knight — brakuje Ci tego w kolekcji" },
+    { title: "The Pacific", year: 2010, director: "HBO", note: "Jeśli Band of Brothers było 10/10 — musisz to zobaczyć" },
+    { title: "Platoon", year: 1986, director: "Oliver Stone", note: "Oscar za najlepszy film — Vietnam z perspektywy szeregowego, surowy i autentyczny" },
+    { title: "Hacksaw Ridge", year: 2016, director: "Mel Gibson", note: "Prawdziwa historia sanitariusza bez broni na Okinawie — sceny walki niesamowite" },
+    { title: "Paths of Glory", year: 1957, director: "Stanley Kubrick", note: "Kubrick + I Wojna Światowa — skoro Full Metal Jacket było u Ciebie wysoko, obowiązek" },
+    { title: "The Thin Red Line", year: 1998, director: "Terrence Malick", note: "Poetyckie, filozoficzne kino wojenne — kontrast do realizmu Saving Private Ryan" },
+    { title: "Generation Kill", year: 2008, director: "HBO", note: "Serial od twórców The Wire — Irak 2003, cyniczny i realistyczny" },
+    { title: "Fury", year: 2014, director: "David Ayer", note: "Brad Pitt w czołgu — brutalny realizm II WŚ bez epickiego patosu" },
+    { title: "Restrepo", year: 2010, director: "Tim Hetherington", note: "Dokument — rok z żołnierzami w Afganistanie, najbardziej prawdziwe kino wojenne" },
+  ]},
+  CRIME: { label: "Crime", films: [
+    { title: "Donnie Brasco", year: 1997, director: "Mike Newell", note: "Al Pacino + Johnny Depp, undercover w mafii — gęsty klimat bliski The Sopranos" },
+    { title: "Miller's Crossing", year: 1990, director: "Coen Brothers", note: "Skoro No Country for Old Men było 9/10 — to jest ich arcydzieło gangsterskie" },
+    { title: "A Prophet", year: 2009, director: "Jacques Audiard", note: "Francuski odpowiednik The Wire — więzienna saga o wchodzeniu na szczyt" },
+    { title: "Eastern Promises", year: 2007, director: "David Cronenberg", note: "Rosyjska mafia w Londynie — brutalny i elegancki jednocześnie" },
+    { title: "Gomorrah", year: 2008, director: "Matteo Garrone", note: "Neapolitańska Kamorra — realistyczny jak City of God, ale we Włoszech" },
+    { title: "The Friends of Eddie Coyle", year: 1973, director: "Peter Yates", note: "Zapomniane arcydzieło lat 70 — Robert Mitchum, brudny Boston, zero Hollywood" },
+    { title: "Legend", year: 2015, director: "Brian Helgeland", note: "Tom Hardy gra obydwu braci Kray — londyńska mafia lat 60, bliskie Snatch klimatem" },
+    { title: "Sexy Beast", year: 2000, director: "Jonathan Glazer", note: "Ben Kingsley jako najstraszniejszy gangster w historii kina — brytyjski i ostry" },
+    { title: "Mesrine", year: 2008, director: "Jean-François Richet", note: "Dwuczęściowy epos o najgroźniejszym bandycie Europy — energia jak Scarface" },
+    { title: "Animal Kingdom", year: 2010, director: "David Michôd", note: "Australijski odpowiednik The Sopranos — napięcie nie do zniesienia" },
+    { title: "Killing Them Softly", year: 2012, director: "Andrew Dominik", note: "Brad Pitt, kryzys 2008 jako metafora — mroczny, inteligentny, niedoceniony" },
+    { title: "The Drop", year: 2014, director: "Michaël R. Roskam", note: "Tom Hardy i Gandolfini w ostatniej roli — cichy, napięty, doskonały" },
+  ]},
+  THRILLER: { label: "Thriller", films: [
+    { title: "Zodiac", year: 2007, director: "David Fincher", note: "Skoro Seven było 9/10 — dojrzały brat, obsesyjne śledztwo oparte na prawdziwej historii" },
+    { title: "Prisoners", year: 2013, director: "Denis Villeneuve", note: "Mroczny, duszący — jeden z najlepszych thrillerów dekady" },
+    { title: "Nightcrawler", year: 2014, director: "Dan Gilroy", note: "Jake Gyllenhaal w życiu najlepszej roli — LA nocą, niepokojąco wciągające" },
+    { title: "Gone Girl", year: 2014, director: "David Fincher", note: "Manipulacyjne, czarne, inteligentne — Fincher w najlepszym wydaniu" },
+    { title: "Sicario", year: 2015, director: "Denis Villeneuve", note: "War on drugs na granicy USA/Meksyk — klimatem bliski True Detective" },
+    { title: "Enemy", year: 2013, director: "Denis Villeneuve", note: "Jake Gyllenhaal w podwójnej roli — Villeneuve w trybie Lynch/Kafki" },
+    { title: "Wind River", year: 2017, director: "Taylor Sheridan", note: "Twórca Yellowstone w reżyserskim krześle — mroczny kryminał na rezerwacji Indian" },
+    { title: "The Wailing", year: 2016, director: "Na Hong-jin", note: "Koreański horror/thriller — jeśli Parasite był 9/10, to inny wymiar gatunku" },
+    { title: "Uncut Gems", year: 2019, director: "Safdie Brothers", note: "Adam Sandler w roli życia — anxiety jako film, Safdie jak Scorsese na sterydach" },
+    { title: "Calibre", year: 2018, director: "Matt Palmer", note: "Szkocki thriller o wypadku na polowaniu — napięcie jak u Villeneuve, mikrobudżet" },
+    { title: "Breakdown", year: 1997, director: "Jonathan Mostow", note: "Zapomniana perła lat 90 — napięcie bez chwili oddechu od pierwszej sceny" },
+    { title: "Bug", year: 2006, director: "William Friedkin", note: "Paranoiczny dramat w motelowym pokoju — twórca Egzorcysty w najlepszej formie" },
+  ]},
+  DRAMA: { label: "Drama", films: [
+    { title: "Requiem for a Dream", year: 2000, director: "Darren Aronofsky", note: "Jeśli Fight Club i American Psycho były wysoko — to jest kolejny poziom" },
+    { title: "The Master", year: 2012, director: "Paul Thomas Anderson", note: "Masz Boogie Nights i Licorice Pizza — brakuje Ci PTA w najlepszej formie" },
+    { title: "A Separation", year: 2011, director: "Asghar Farhadi", note: "Irański film, Oscar — absolutnie wciągający dramat moralny" },
+    { title: "Michael Clayton", year: 2007, director: "Tony Gilroy", note: "Corporate thriller z Clooneyem — klimat Network + The Firm" },
+    { title: "12 Years a Slave", year: 2013, director: "Steve McQueen", note: "Brutalne, niekomfortowe, niezbędne — bliskie klimatem Twoim faworytom" },
+    { title: "Amores Perros", year: 2000, director: "Alejandro González Iñárritu", note: "Meksykański odpowiednik Pulp Fiction — brutalne i piękne" },
+    { title: "25th Hour", year: 2002, director: "Spike Lee", note: "Masz BlacKkKlansman wysoko — to najlepsza rzecz jaką Spike zrobił" },
+    { title: "You Were Never Really Here", year: 2017, director: "Lynne Ramsay", note: "Joaquin Phoenix, 89 minut — jak Taxi Driver w XXI wieku" },
+    { title: "Burning", year: 2018, director: "Lee Chang-dong", note: "Koreański dreszczowiec egzystencjalny — narastające napięcie, niezapomniane" },
+    { title: "Hereditary", year: 2018, director: "Ari Aster", note: "Dramat rodzinny który zaczyna jako horror — Toni Collette w niesamowitej roli" },
+    { title: "Elephant", year: 2003, director: "Gus Van Sant", note: "Palme d'Or — strzelanina w szkole pokazana bez sensacji, chłodna jak dokument" },
+    { title: "In the Bedroom", year: 2001, director: "Todd Field", note: "Tragedia rodzinna i narastająca zemsta — jak Cormac McCarthy na ekranie" },
+  ]},
+  COMEDY: { label: "Comedy", films: [
+    { title: "The Big Lebowski", year: 1998, director: "Coen Brothers", note: "Skoro In Bruges i Three Billboards wysoko — Coeni w trybie absurdalnym" },
+    { title: "Adaptation", year: 2002, director: "Charlie Kaufman", note: "Meta-komedia o pisaniu scenariusza — podobny vibe co Punch-Drunk Love" },
+    { title: "I, Tonya", year: 2017, director: "Craig Gillespie", note: "Mroczna komedia biograficzna — błyskotliwa narracja i świetna gra aktorska" },
+    { title: "Burn After Reading", year: 2008, director: "Coen Brothers", note: "Cyniczny, czarny humor — Coeni at their weirdest" },
+    { title: "The Lobster", year: 2015, director: "Yorgos Lanthimos", note: "Skoro Poor Things było 9/10 — dystopijny czarny humor Lanthimosa w najczystszej formie" },
+    { title: "The Death of Stalin", year: 2017, director: "Armando Iannucci", note: "Czarna komedia o śmierci Stalina — absurdalnie śmieszne, wybitnie napisane" },
+    { title: "Four Lions", year: 2010, director: "Chris Morris", note: "Komedia o brytyjskich terrorystach — jeden z najśmieszniejszych filmów dekady" },
+    { title: "Withnail and I", year: 1987, director: "Bruce Robinson", note: "Brytyjski klasyk kultu — dwóch bezrobotnych aktorów w Londynie lat 60" },
+    { title: "Sorry to Bother You", year: 2018, director: "Boots Riley", note: "Surrealistyczna komedia o call center — w stylu Spike Lee, ale jeszcze dziwniejsza" },
+    { title: "The Favourite", year: 2018, director: "Yorgos Lanthimos", note: "Dwór królewski XVIII w. jako pole bitwy — złośliwe i genialne" },
+    { title: "Barton Fink", year: 1991, director: "Coen Brothers", note: "Pisarz w obskurnym hotelu — Coeni w trybie kafkowskim" },
+    { title: "Bad Lieutenant", year: 1992, director: "Abel Ferrara", note: "Harvey Keitel w roli życia — czarny, bezkompromisowy, idealne dla Ciebie" },
+  ]},
+  BIOGRAPHY: { label: "Biography", films: [
+    { title: "Downfall", year: 2004, director: "Oliver Hirschbiegel", note: "Ostatnie dni Hitlera w bunkrze — niesamowita kreacja Bruno Ganza" },
+    { title: "Frost/Nixon", year: 2008, director: "Ron Howard", note: "Polityczny pojedynek — scenariusz Petera Morgana (autor The Crown)" },
+    { title: "The Insider", year: 1999, director: "Michael Mann", note: "Skoro Heat wysoko — Mann o whistleblowerze w Big Tobacco" },
+    { title: "Carlos", year: 2010, director: "Olivier Assayas", note: "5-godzinny epos o terroryście Carlosie Szakalu — energia jak Narcos" },
+    { title: "Spotlight", year: 2015, director: "Tom McCarthy", note: "Dziennikarskie śledztwo ws. pedofilii w Kościele — druzgocące jak The Wire" },
+    { title: "Raging Bull", year: 1980, director: "Martin Scorsese", note: "Skoro GoodFellas było 9/10 — Scorsese w jeszcze ciemniejszym wydaniu" },
+    { title: "Munich", year: 2005, director: "Steven Spielberg", note: "Zamach olimpijski 1972 — powściągliwy i zimny jak najlepszy Spielberg" },
+    { title: "The Assassination of Jesse James", year: 2007, director: "Andrew Dominik", note: "Western-biografia, hipnotyczny — jeśli Deadwood i Yellowstone wysoko" },
+    { title: "All the President's Men", year: 1976, director: "Alan J. Pakula", note: "Watergate od środka — klasyk dziennikarskiego thrilleru" },
+    { title: "Capote", year: 2005, director: "Bennett Miller", note: "Philip Seymour Hoffman w roli życia — jak pisał Z zimną krwią i co go to kosztowało" },
+    { title: "Foxcatcher", year: 2014, director: "Bennett Miller", note: "Steve Carell bez rozpoznania jako psychopatyczny miliarder — zimny i prawdziwy" },
+    { title: "I, Daniel Blake", year: 2016, director: "Ken Loach", note: "Palme d'Or — brytyjski system socjalny miażdży zwykłego człowieka" },
+  ]},
+};
+
+const GENRE_COLORS = {
+  WAR:"#c0392b", CRIME:"#e8c84a", THRILLER:"#8e44ad",
+  DRAMA:"#2980b9", COMEDY:"#27ae60", BIOGRAPHY:"#e67e22",
+  "SCI-FI":"#16a085", MYSTERY:"#7f8c8d", WESTERN:"#d35400", HISTORY:"#8e6b3e"
+};
+const GENRE_EMOJI = {
+  WAR:"⚔️", CRIME:"🔫", THRILLER:"🔪", DRAMA:"🎭",
+  COMEDY:"😂", BIOGRAPHY:"📜", "SCI-FI":"🚀", MYSTERY:"🕵️", WESTERN:"🤠", HISTORY:"📚"
+};
+const VISIBLE = 5;
+const PROVIDER_STYLE = {
+  "Netflix":{ bg:"#E50914",color:"#fff" }, "Max":{ bg:"#002BE7",color:"#fff" },
+  "Disney+":{ bg:"#113CCF",color:"#fff" }, "Amazon Prime Video":{ bg:"#00A8E0",color:"#fff" },
+  "Apple TV+":{ bg:"#333",color:"#fff" }, "Canal+":{ bg:"#111",color:"#fff" },
+  "Polsat Box Go":{ bg:"#e4001b",color:"#fff" }, "Player.pl":{ bg:"#ff6600",color:"#fff" },
+  "Mubi":{ bg:"#222",color:"#fff" }, "Rakuten TV":{ bg:"#bf0000",color:"#fff" },
+};
+
+// ── STATE ──
+let currentRecs = JSON.parse(localStorage.getItem('recs') || 'null') || DEFAULT_RECS;
+let lastUpdated = localStorage.getItem('lastUpdated') || null;
+let seen = JSON.parse(localStorage.getItem('seen') || '{}');
+let unlocked = JSON.parse(localStorage.getItem('unlocked') || '{}');
+let vodCache = JSON.parse(localStorage.getItem('vodCache') || '{}');
+let activeGenre = 'ALL';
+
+// init unlocked
+Object.keys(currentRecs).forEach(g => { if (!unlocked[g]) unlocked[g] = VISIBLE; });
+
+function saveState() {
+  localStorage.setItem('seen', JSON.stringify(seen));
+  localStorage.setItem('unlocked', JSON.stringify(unlocked));
+}
+function saveVodCache() { localStorage.setItem('vodCache', JSON.stringify(vodCache)); }
+
+// ── CSV ──
+function parseCSV(text) {
+  const lines = text.trim().split('\n');
+  const headers = lines[0].split(',').map(h => h.replace(/"/g,'').trim());
+  const movies = [];
+  for (let i = 1; i < lines.length; i++) {
+    const row = parseCSVLine(lines[i]);
+    const obj = {};
+    headers.forEach((h,idx) => obj[h] = (row[idx]||'').replace(/^"|"$/g,'').trim());
+    if (obj['Title'] && obj['Your Rating']) {
+      movies.push({
+        title: obj['Title'], year: parseInt(obj['Year'])||0,
+        rating: parseFloat(obj['Your Rating'])||0,
+        genres: (obj['Genres']||'').split(', ').filter(Boolean),
+        directors: obj['Directors']||''
+      });
+    }
+  }
+  return movies;
+}
+function parseCSVLine(line) {
+  const r=[]; let c=''; let q=false;
+  for (let i=0;i<line.length;i++) {
+    if(line[i]==='"'){q=!q;}
+    else if(line[i]===','&&!q){r.push(c);c='';}
+    else{c+=line[i];}
+  }
+  r.push(c); return r;
+}
+function analyzeRatings(movies) {
+  const gs={}, dc={};
+  movies.forEach(m => {
+    m.genres.forEach(g => { if(!gs[g]) gs[g]={count:0,total:0}; gs[g].count++; gs[g].total+=m.rating; });
+    (m.directors||'').split(', ').forEach(d => { if(d) dc[d]=(dc[d]||0)+1; });
+  });
+  return {
+    total: movies.length,
+    avg: (movies.reduce((s,m)=>s+m.rating,0)/movies.length).toFixed(1),
+    topGenres: Object.entries(gs).filter(([,v])=>v.count>=2).sort((a,b)=>(b[1].total/b[1].count)-(a[1].total/a[1].count)).slice(0,8).map(([name,v])=>({name,avg:(v.total/v.count).toFixed(1)})),
+    topDirs: Object.entries(dc).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([d])=>d),
+    top: movies.filter(m=>m.rating>=9).map(m=>m.title).slice(0,20),
+    high: movies.filter(m=>m.rating>=8).map(m=>m.title).slice(0,40),
+    all: movies.map(m=>m.title)
+  };
+}
+
+// ── AI ──
+async function generateRecs(profile) {
+  const genreList = profile.topGenres.slice(0,6).map(g=>g.name).join(', ');
+  const prompt = `Jesteś ekspertem filmowym. Na podstawie profilu użytkownika wygeneruj rekomendacje.
+
+PROFIL:
+- Ocen: ${profile.total}, średnia: ${profile.avg}/10
+- Ulubione gatunki: ${profile.topGenres.map(g=>`${g.name} (śr.${g.avg})`).join(', ')}
+- Ulubieni reżyserzy: ${profile.topDirs.join(', ')}
+- Filmy 9-10/10: ${profile.top.join(', ')}
+- Filmy 8+/10: ${profile.high.join(', ')}
+
+OBEJRZANE (NIE PROPONUJ): ${profile.all.join(', ')}
+
+Zaproponuj po 12 filmów/seriali dla każdego z 6 gatunków: ${genreList}
+
+Zasady:
+1. Żaden tytuł z listy obejrzanych
+2. Rekomendacje muszą być trafne dla TEGO użytkownika
+3. Note po polsku, 1 zdanie, konkretne uzasadnienie
+
+Odpowiedz TYLKO w JSON (zero markdown):
+{"genres":[{"key":"CRIME","label":"Crime","films":[{"title":"","year":2000,"director":"","note":""}]}]}`;
+
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ model:"claude-sonnet-4-6", max_tokens:4000, messages:[{role:"user",content:prompt}] })
+  });
+  const data = await res.json();
+  const text = data.content.map(b=>b.text||'').join('');
+  return JSON.parse(text.replace(/```json|```/g,'').trim());
+}
+
+// ── VOD ──
+async function fetchVOD(title, year) {
+  const ck = `${title}::${year}`;
+  if (vodCache[ck] !== undefined) return vodCache[ck];
+  try {
+    const q = `query S($q:SearchInput!,$c:Country!,$l:Language!){searchTitles(searchTitles:$q,country:$c,language:$l,first:3){edges{node{content(country:$c,language:$l){title originalReleaseYear}offers(country:$c,platform:WEB){standardWebURL monetizationType package{clearName}}}}}}`;
+    const res = await fetch("https://apis.justwatch.com/graphql",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Origin":"https://www.justwatch.com","Referer":"https://www.justwatch.com/"},
+      body:JSON.stringify({query:q,variables:{q:{query:title},c:"PL",l:"pl"}})
+    });
+    const data = await res.json();
+    const edges = data?.data?.searchTitles?.edges||[];
+    let match = edges[0]?.node;
+    for(const e of edges){ if(e.node.content?.title?.toLowerCase()===title.toLowerCase()){match=e.node;break;} }
+    if(!match){vodCache[ck]=[];saveVodCache();return[];}
+    const streaming=(match.offers||[]).filter(o=>o.monetizationType==='FLATRATE'||o.monetizationType==='FREE');
+    const sp=new Set(); const result=[];
+    for(const o of streaming){const n=o.package?.clearName;if(n&&!sp.has(n)){sp.add(n);result.push({name:n,url:o.standardWebURL});}}
+    vodCache[ck]=result;saveVodCache();return result;
+  } catch(e){return null;}
+}
+
+function renderVodRow(container, title, year) {
+  const row = document.createElement('div');
+  row.className = 'vod-row';
+  row.innerHTML = '<span class="vod-loading">Sprawdzam VOD…</span>';
+  container.appendChild(row);
+  fetchVOD(title,year).then(result => {
+    row.innerHTML = '';
+    if(!result){
+      const a=document.createElement('a');
+      a.href=`https://www.justwatch.com/pl/szukaj?q=${encodeURIComponent(title)}`;
+      a.target='_blank'; a.className='vod-btn';
+      a.style.cssText='background:#1a1a1a;color:#777;border:1px solid #2a2a2a;';
+      a.textContent='🔍 JustWatch'; a.onclick=e=>e.stopPropagation(); row.appendChild(a);
+      return;
+    }
+    if(result.length===0){row.innerHTML='<span class="vod-none">Niedostępny na VOD w PL</span>';return;}
+    result.forEach(({name,url})=>{
+      const s=PROVIDER_STYLE[name]||{bg:'#2a2a2a',color:'#ccc'};
+      const a=document.createElement('a');
+      a.href=url||`https://www.justwatch.com/pl/szukaj?q=${encodeURIComponent(title)}`;
+      a.target='_blank'; a.className='vod-btn';
+      a.style.cssText=`background:${s.bg};color:${s.color};`;
+      a.textContent=name; a.onclick=e=>e.stopPropagation(); row.appendChild(a);
+    });
+  });
+}
+
+// ── RENDER ──
+function getVisibleFilms(gk) {
+  const films = currentRecs[gk]?.films||[];
+  const result=[]; let shown=0;
+  for(let i=0;i<films.length;i++){
+    const k=gk+'::'+films[i].title;
+    if(!seen[k]){result.push({...films[i],_idx:i});shown++;if(shown>=(unlocked[gk]||VISIBLE))break;}
+  }
+  return result;
+}
+
+function render() {
+  const gkeys = Object.keys(currentRecs);
+
+  // header
+  document.getElementById('header-sub').textContent = lastUpdated
+    ? `Zaktualizowano ${lastUpdated}`
+    : '157 ocen IMDb';
+  document.getElementById('last-updated').textContent = '';
+
+  // nav
+  const nav = document.getElementById('nav');
+  nav.innerHTML = '';
+  ['ALL',...gkeys].forEach(g => {
+    const btn = document.createElement('button');
+    if(activeGenre===g) btn.classList.add('active');
+    if(g==='ALL'){
+      btn.textContent='Wszystkie';
+    } else {
+      const lbl = currentRecs[g]?.label||g;
+      const em = GENRE_EMOJI[g]||'';
+      btn.innerHTML = em+' '+lbl+`<span>${getVisibleFilms(g).length}</span>`;
+    }
+    btn.onclick=()=>{activeGenre=g;render();};
+    nav.appendChild(btn);
+  });
+
+  // genres
+  const genresEl = document.getElementById('genres');
+  genresEl.innerHTML = '';
+  const vis = activeGenre==='ALL' ? gkeys : [activeGenre];
+
+  vis.forEach(gk => {
+    const color = GENRE_COLORS[gk]||'#888';
+    const label = currentRecs[gk]?.label||gk;
+    const em = GENRE_EMOJI[gk]||'';
+    const vf = getVisibleFilms(gk);
+    const allFilms = currentRecs[gk]?.films||[];
+    const totalLeft = allFilms.filter(f=>!seen[gk+'::'+f.title]).length;
+
+    const section = document.createElement('div');
+    section.className='genre';
+    section.innerHTML=`
+      <div class="genre-header">
+        <div class="genre-bar" style="background:${color}"></div>
+        <span class="genre-title">${em} ${label}</span>
+        <span class="genre-stats">${totalLeft} pozostałych</span>
+      </div>
+      <div class="films-list"></div>
+      ${vf.length===0?'<div class="empty">Wszystkie propozycje obejrzane 👊</div>':''}
+    `;
+
+    const list = section.querySelector('.films-list');
+    vf.forEach((film,i) => {
+      const key = gk+'::'+film.title;
+      const isNew = i>=VISIBLE;
+      const card = document.createElement('div');
+      card.className='film'+(isNew?' is-new':'');
+      if(isNew) card.style.borderColor=color+'55';
+      card.innerHTML=`
+        <div class="checkbox" style="border-color:#333"></div>
+        <div>
+          <div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:5px">
+            <span class="film-title">${film.title}</span>
+            ${isNew?`<span class="badge" style="color:${color};border-color:${color}55">nowy</span>`:''}
+          </div>
+          <div class="film-meta">${film.year} · ${film.director}</div>
+          <div class="film-note">${film.note}</div>
+          <div class="vod-container"></div>
+        </div>
+      `;
+      renderVodRow(card.querySelector('.vod-container'), film.title, film.year);
+      card.onclick=()=>{
+        seen[key]=true;
+        const total=allFilms.length;
+        const curr=unlocked[gk]||VISIBLE;
+        if(curr<total){
+          unlocked[gk]=Math.min(curr+1,total);
+          while(unlocked[gk]<total&&seen[gk+'::'+allFilms[unlocked[gk]-1]?.title]) unlocked[gk]++;
+        }
+        saveState(); render();
+      };
+      list.appendChild(card);
+    });
+    genresEl.appendChild(section);
+  });
+}
+
+// ── MODAL ──
+function openModal() {
+  document.getElementById('modal').classList.add('active');
+  document.getElementById('modal-form').classList.remove('hidden');
+  document.getElementById('generating').classList.remove('active');
+  document.getElementById('csv-input').value='';
+}
+function closeModal() { document.getElementById('modal').classList.remove('active'); }
+function closeModalOutside(e) { if(e.target===document.getElementById('modal')) closeModal(); }
+
+document.getElementById('csv-input').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if(!file) return;
+
+  document.getElementById('modal-form').classList.add('hidden');
+  const gen = document.getElementById('generating');
+  const prog = document.getElementById('gen-progress');
+  gen.classList.add('active');
+
+  try {
+    prog.textContent = 'Parsowanie CSV…';
+    const text = await file.text();
+    const movies = parseCSV(text);
+    if(!movies.length) throw new Error('Brak filmów w pliku');
+
+    prog.textContent = `${movies.length} ocen · analizuję gust…`;
+    const profile = analyzeRatings(movies);
+
+    prog.textContent = 'AI generuje rekomendacje…';
+    const result = await generateRecs(profile);
+
+    // merge: keep seen status, reset unlocked for new genres
+    const newRecs = {};
+    result.genres.forEach(g => {
+      newRecs[g.key] = { label: g.label, films: g.films };
+      if(!unlocked[g.key]) unlocked[g.key] = VISIBLE;
+    });
+
+    currentRecs = newRecs;
+    lastUpdated = new Date().toLocaleDateString('pl-PL');
+    localStorage.setItem('recs', JSON.stringify(currentRecs));
+    localStorage.setItem('lastUpdated', lastUpdated);
+    saveState();
+
+    prog.textContent = '✓ Gotowe!';
+    setTimeout(() => { closeModal(); render(); }, 600);
+
+  } catch(err) {
+    gen.innerHTML = `<div style="color:#c87a7a;font-size:13px;padding:12px">Błąd: ${err.message}<br><br><button onclick="openModal()" style="background:#333;border:none;color:#ccc;padding:8px 16px;border-radius:2px;cursor:pointer">Spróbuj ponownie</button></div>`;
+  }
+});
+
+// ── INIT ──
+render();
+</script>
+</body>
+</html>
