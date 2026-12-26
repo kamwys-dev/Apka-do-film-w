@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1a1e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e9eeec" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Seans">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAOsUlEQVR42u2da5BcxXWA+3T3vXfmznNnH6wkJC1ayRJCWFiWwSJCtixDCgoTAeU4wRCXSSou7BAUCCRgQaJE+JGK8aNMxA8g2DEBkhCVC2xMKBGMsbM4IOthCQkkAZIlrVa7O887d+6j++THYEflGGW1e2d3Huer/bs7e29/03369OluSM2exwjiN8HpFRAkB0FyECQHQXIQJAdBchAkB0FyECQHQXIQBMlBkBwEyUGQHATJQZAcBMlBkBwEyUGQHARBchAkB0FyECQHQXIQJAdBchAkB0FyECQHQZAcBMlBkBwEyUGQHATJQZAcBMlBkBwEyUGQHARBchAkB0FyECQHQXIQJAdBchAkB9G2yOn8MIAI/gji5D4a2qPBcHLP37RycM6AATIMQ6YRARib1AMiYwBM8Mk0cxgqRGQtbQgyAGZIyTlHhlrrRnvSWDkEB41YcbUKkQvoTkvTANRs8o2EzKkpfeYvJZ1KSimm82sXfb/LmEY8OTYeeD7jPJmwpZRaq8Y9k2zcCAKMFZ3QkPDBc5MXn5dcOt9eMMtKxoXSCJMaTaSEfDm87gsHKlUlBEzwpXDOyxVny9/91bo1q4rliuC8ZeWAUIUH3zqy9/UDP355+ws//mkhX0imkkIIrXXLyCE4eIH2Arzmktz1H+157wLbtnio0A9RawYwqVEFGXCWiPHejJEvKyEm+ntK62TCXnjOvHQqKaXkLR18AJw9u3/dmlWf/fR1r71x6N+++4NvPvyo41STyYRSKvpPi/xeWSGgUlX9OWPzjXPXvS+NyJya1hoZsCk2jNKYTcqbvvbm00OFdELoCYwuAOD5wdmzz3ph67ct01AaWz0wRUSNCAxsOxa3rJ179t16z5dfGnqlK5sJo/aDR25GoRwuH7S3bnrPpSsypaqquAqACQGCAwCbyg9nDBhbe0Ga4UTbWHDuue6aVR/o6e4KleIcWh3OuRRCCO663uh4fsmiBU8/uuXGT16bHxsXE+9OJ9iaVioT3awEHFe9b1Hi4dsX5NJGqaqkgAjnkMDBV7hoTuz5n5WGxwPL4KcPOwBAa20Yxjfu/XwumwnDsG0mtPWn45x7no+Mrb983fHR8f96ZYcdj0cYdPMII1A/0P0544EN56QT0nGVFNG3hFYYt/jffnou5xAqPE1wCQBSiPJ4/p4//9zyZUucapXzNsz4CSGU1mWn+s0vbrxs7epSqRxh/xFZz8GBVT38+p8MLB9MlKsNMeOdGCLQC+fEejLymZeLDJhl8N+ghRRa6+Lo2B/d+Mm7b72pXHHa0oxTO0jG2JpVK//1qWedqhuVH9HIwTmUq/rq1V2fveqsUsPM+KWFUPNw5eLkBQvtob2VE2MBAgAHwRlwjohBEFTKFcMwNm+87e5bb6q6tXbKkL6bH34QzOnvMwz5/ed+GI9ZkQwu0cxWAFjNxyfuXvj+RYmKqzhveEsojWlbnMgH/7xt7NlXCsPjQbGqdeglE/GzenKXrFr5xzd8YvmyJcVSue3N+NUsRnDuBcElH7v+2PCIZRpT9yMCOepx6EXnJr/9l4NegHy6GkJptAyeiPGio46PB78YqcbOXj/7nJXzZ3V3d+d8P3Cq1cgD+GYmVKq7K3vXvV+97/6HurqyU5/Z8ki6jTDEi89L2hZHjdP2LgSHIMTxcsgYm99nfei9icvWrDh/6RLLMvKFYtV1O8qMegeplFr7WxcaphnJuksEGVLUKAQsHbBDNd0pJgAmABhjXoCu0qzsmMJlSneaFr+KxjzPX7hgfncuW6o4Ukx1LYlH0G0o7ErLwX7LD3GmRncAxjkTnHPOOyHCOE1Y2teTGxyY53n+1BcKeCQFFpYBiRjXOLML2qyV11wjC0st00wmE5EsxfGI/iemZ7phJGdSdm63caofKqJF2jZJDSFjpRorlN02y5FPuvKD5HhHC8GZ6+Ftj5vrb3/o56/vj8ViDapvYFRD2pk9R7MViTVD/yfbR3POpBSTeKdKa2DMNIymGhiCINR6hufkso0mcpMZa5XW6WSCMTY8MqoRmyRa0Yi9uS7bjheKpRnsRdpHDtdnTs0/o2hDa51NJbf9aOiBbz2xc8++JhlZ6qusA3PnXP/xq6679krfD7TWM+KHbIPIXCOLGfDXvxPI2b+/eHDQ87yJvEqldTaVfPixf7/5zs2IaMdj2ExbEH46Ov6Tl4a279r7lU13uDWPeo7JZ1kkZyvm6+yyQWWnlV8B4BMZTbb9aOhP79ycTNhSCqWaa4JjGoZIJR988J/mzOq765bPjOYLctrjj/bJc3ghc71ggsNKvWN54FtPIKIUor7lqalQWodhGO/K/uNjW48Oj1iGMf2jXvvIUfFYyakppf7fMQURTcMYHhndtWdfLB5TzZoU0YimYRwbHtmz7414PKZJjmlLgimlwwmY1Azp8CAMZ2QjZyemzwEgCMPe7q6BeWf7ftC025wAQGndlUkPDszzvRn4P3lnJsGU1rYdu+HjV4WOI4RoQj8AmGkYlbHxKy790OLBAbdWm/5OrkOTYFKIQrF83TVXbt+198EHvxPPZkzTaKrHUUqNHh++6OILN91xc6Xqzkj1fEcnwfwg+MqmO+b09z3y+Najx09gM+2m785mrrnhE5v+4uaubNp1ayTHtCbB6olIt+bdueEzn/q9q3/+2hsaNbDJHh4SaR+olB4cmLt4cKBSdWfKjM5Ngp268jmeL6RTiXVrPthUD+X7wXihyDmfwe1Yss2SYDKmJ7GjMAxVsVxhTVYtPONl0u0jh+Mx5tQySSUA8MwnjaLj68coCUZQEowgOSKpBCPaX47JVYIRlAQ73XjEEDkHYNC4/Eb9+LKW69Q6Nwn2TjALIKVw/aB+ACY2Zv0sbkpEFirdWn50bhIMGZMcql64+/DJ4/mKUg2q00TGIJeMLZvf25uyg5byo3OTYAKg6oXP7Xyz4NSMhp5FxNiRsdKx8cra8+fPziWDsGX86NAkGCKTku8+PFJwPNsyVIN3+lpS+qH62aHhvsyCFuo5OjQJxjlU/eB43jElV43fA64RDcnzjjdWdqXgrXIaQOcmwbRGPb1HAyDi5M59JzmmNQmmNdqWkUvGQo3TcLwdANMaE7F3PrFVRpbOTYIhsmXzegWAHyhgbIpHb5/+R2usBWrp3J64ZWiNNFthzZwEA2Ch0r0Ze+3587cfGi46tQY2GTDbNN4/2L9oVi4IFU1lW6ISjAWhnp1L9mUWjJfdQOsG5d8BWFciFreMIFSMMqStUwnG6lmHvmwCGhksK41+0HrLxZ1eCVZvryDUDY+HWnC5mCrBWCsuidFshSrBSA6qBCM5qBKM5KBKMJKDtUklGEFJMGJG5YAWTIKx9r0+oYmGFUQWzuhi9JmeCdbGaK2jmrLxqWthSBgrBm+d8E0JM3WUJyKr1FjJqbXESU6NqxcxpBzLFw6+edg0jamfIcYjuQs4CHH/EVcKmH43lEbGsOrjbf9irr/94T2v7zdNMwgC7MzLVizzrcNHR0bHjShOH4zmMh4AePm1itI4nYno+iUvKVt0JaUUUKyyfNlRSmUy6a5shv/yttUOGlAQTcMYenWn6zgyioMbork6FBGF4Fs3LRrotzx/Os5iVhpjBpcSXtxV/t5Q/uBwUDLnMS4SWBvo7/3tj1yy/oqP2vFYueJ00H1viFLKS3/3D3fv2W/b8al/N6K5dFhKXiyH2aT88PJ01dONLrxTGpNxMVIIN9z/9lefHN590Bkr63R3Tkjj7YMHd+zY/fRzLzz7ny8tXbxwycIF1VqNd0AUopRKp5LP/fAn9z/0aCJhR9JrRiMHMmZJvv1A9SMrMrNyphfoxrWH1piMix0Hqn/wpYM7DlUztoyZ3DRkItcrpPSdkhTctu1jwyOPb/1+X2/3qpUXzODJSdMWbXDOlVY33vL50XzeiOi44+jushdQ8/S+I+41q3OMsQaFH4jMNPnJQnjDlw6O5INMQiqNyBgielWnWsz7NVcrpREtywJg331m2wcuWLZ08UK31s5+KKX6enJ3br7vqR88n06logq2IpMDkVkmP3C0NloKL78oG4aodfR+IGMxk2+4/+1dh6qZhAzV/34/Qt8LfK8eHte/TFIIBuzFoVevvfKyZMJWM3QxRcO3OyjV19O95ZHHN9+3Jap7ISOWo+6HbYn/3ls5WQwvvzALjPkhQnQDjNaYtMWLu8pfe3I4ZYtfu+YAAAD4qZlaRIyZ5vCx4WQqddmHL3Zct806D6UU57yvp3vLI4/dcte9th2P1n4eeaiYTctHt41+6suHTpbCXFoKYEqh1hEMgvWtz98byofq3W43xv/7+sx4/Klnny+UyoYQbXDzLCJqrev31GfSKSH4ho1f+LONX0wkbICIk5CyEVOJTEK+sLO0fuP+z63vv3p1Vy4llUYvwEAh6skuwyBjAGVXHThWM+REs23ImGEax06M/OLY8MDcOTXfb+2ZC4AhpWkalmmUK9Vntr34N3//D7v27EunU424w1A2aKqZtkWxqu555MhDz4xccVF29bLUgllWT8YwrUmekYLIpIR8KTw2Fhhiol+ReuSRL5RGTo6tWH5esVQWLTyygNZ6dDz/9pGjQ6/ufPLp/9i5Zx8wyGYzSjVk00M0SbB3vV8eoObrmqcNA3IpOdBvJeNi0lu+ACBUuPvNahCe2Y5CrfWyc9/TlU2rULVsMTECg1Cpg28dHjk57jqOtKyEHa8/XaNasHFynKoIIgYK/QCnuLEMGItbZzwyAGPVmheqsNWLxQCYaZqmYQjONWKj1wfkNKyAKETGmBRgyKkfvYWTeCHIWMKOQxMcax7JAgoihkq1VSUYYn2ugDNV5cCIjq0hJUgOguQgSA6C5CBIDoLkIEgOguQgCJKDIDkIkoMgOQiSgyA5CJKDIDkIkoMgOQiC5CBIDoLkIEgOguQgSA6C5CBIDoLkIEgOgiA5CJKDIDkIkoMgOQiSgyA5CJKDIDkIkoMgOegVECQHQXIQJAdBchAkB0FyECQHQXIQJAdBchDEr/M/k3rzXXGhWK0AAAAASUVORK5CYII=">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500..700&display=swap">
+<title>Seans</title>
+<style>
+  :root {
+    --bg: #0d1a1e; --surface: #14262c; --surface-2: #1b3139; --line: #274149;
+    --text: #e9e4d8; --muted: #94aab0; --faint: #668088;
+    --primary: #e9e4d8; --on-primary: #0d1a1e;
+    --seen: #2f7d5b; --hide: #52666c; --danger: #e0806f;
+    --r-ticket: 14px; --r-btn: 10px; --r-icon: 12px; --r-sheet: 22px;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Barlow Semi Condensed", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --pad: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #e9eeec; --surface: #fbfcfb; --surface-2: #dde6e3; --line: #c3d0cd;
+      --text: #12211f; --muted: #4b6360; --faint: #6f8582;
+      --primary: #12211f; --on-primary: #f4f7f6; --hide: #7d9390; --danger: #b2402f;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 400 16px/1.45 var(--sans); min-height: 100vh;
+  }
+  /* zasłona pod paskiem statusu w trybie aplikacji */
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto 0; height: env(safe-area-inset-top);
+    background: var(--bg); z-index: 30;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  .app { max-width: 640px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 12px) var(--pad) calc(56px + env(safe-area-inset-bottom)); }
+
+  /* nagłówek */
+  .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  h1 { margin: 0; font: 700 40px/1 var(--serif); letter-spacing: -0.02em; }
+  .sub { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+  .sub small { display: block; color: var(--faint); font-size: 13px; margin-top: 1px; }
+  .tools { display: flex; gap: 8px; flex: none; }
+  .icon-btn {
+    width: 44px; height: 44px; display: grid; place-items: center;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-icon);
+  }
+  .icon-btn:active { background: var(--surface-2); }
+
+  .search { position: relative; margin-bottom: 4px; }
+  .search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--faint); width: 20px; height: 20px; }
+  .search input {
+    width: 100%; height: 44px; padding: 0 14px 0 42px; font-size: 16px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-icon);
+  }
+  .search input::placeholder { color: var(--faint); }
+
+  /* sterowanie przyklejone do góry */
+  .controls {
+    position: sticky; top: env(safe-area-inset-top); z-index: 20;
+    margin: 0 calc(-1 * var(--pad)); padding: 10px var(--pad) 8px;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  }
+  .tabs {
+    display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 2px; padding: 3px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  }
+  .tabs button {
+    min-width: 0; height: 38px; padding: 0 4px; border: 0; border-radius: 9px; background: transparent; color: var(--muted);
+    font-weight: 600; font-size: 15px; white-space: nowrap; transition: background-color .15s, color .15s;
+  }
+  .tabs button .n { margin-left: 5px; font-weight: 500; opacity: .7; font-variant-numeric: tabular-nums; }
+  .tabs button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+  .chips {
+    display: flex; align-items: center; gap: 8px; overflow-x: auto; padding: 10px var(--pad) 4px;
+    margin: 0 calc(-1 * var(--pad)); scrollbar-width: none; scroll-padding-inline: var(--pad);
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none; height: 36px; padding: 0 14px; display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted);
+    font-weight: 500; font-size: 15px; white-space: nowrap;
+  }
+  .chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--g, var(--faint)); }
+  .chip .n { font-variant-numeric: tabular-nums; opacity: .7; }
+  .chip[aria-pressed="true"] { color: var(--text); background: var(--surface-2); border-color: var(--g, var(--text)); }
+  .chip.mine { color: var(--text); }
+  .chip.mine[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: transparent; }
+  .chip.mine svg.i { width: 16px; height: 16px; stroke-width: 2.4; }
+  .sep { flex: none; width: 1px; height: 20px; background: var(--line); }
+
+  /* lista */
+  #list { margin-top: 14px; }
+  .gh { display: flex; align-items: center; gap: 10px; margin: 26px 0 10px; font: 600 18px/1.2 var(--sans); }
+  .gh:first-child { margin-top: 6px; }
+  .gh i { width: 10px; height: 10px; border-radius: 50%; background: var(--g); }
+  .gh span { margin-left: auto; font-weight: 500; font-size: 14px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  ul.tickets { list-style: none; margin: 0; padding: 0; }
+
+  .slot { display: grid; grid-template-rows: 1fr; margin-bottom: 10px; transition: grid-template-rows .22s ease, opacity .2s, margin-bottom .22s; }
+  .slot-in { position: relative; min-height: 0; }
+  .slot.leaving { grid-template-rows: 0fr; opacity: 0; margin-bottom: 0; }
+  .slot.leaving .slot-in { overflow: hidden; }
+
+  .reveal {
+    position: absolute; inset: 0; border-radius: var(--r-ticket); display: flex; align-items: center;
+    justify-content: space-between; padding: 0 22px; color: #fff; font-weight: 600; opacity: 0; background: var(--hide);
+  }
+  .reveal span { opacity: 0; }
+  .slot[data-dir="right"] .reveal { opacity: 1; background: var(--seen); }
+  .slot[data-dir="left"] .reveal { opacity: 1; background: var(--hide); }
+  .slot[data-dir="right"] .rl, .slot[data-dir="left"] .rr { opacity: 1; }
+
+  .ticket {
+    --stub: 78px; --notch: 9px; --g: var(--faint);
+    position: relative; display: grid; grid-template-columns: var(--stub) 1fr; overflow: hidden;
+    background: var(--surface); border-radius: var(--r-ticket); touch-action: pan-y;
+    -webkit-user-select: none; user-select: none;
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at var(--stub) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at var(--stub) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at var(--stub) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at var(--stub) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+  }
+  .ticket.dragging { transition: none; }
+  .stub {
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 14px 6px; background: var(--g); color: #10201d; text-align: center;
+  }
+  .yr { font: 700 24px/1 var(--sans); font-variant-numeric: tabular-nums; }
+  .gn { font: 600 12px/1.15 var(--sans); overflow-wrap: break-word; hyphens: auto; }
+  .body { position: relative; min-width: 0; padding: 14px 14px 12px 16px; }
+  .body::before { content: ""; position: absolute; left: -1px; top: 16px; bottom: 16px; border-left: 2px dashed var(--line); }
+  .title { margin: 0; font: 600 20px/1.2 var(--serif); letter-spacing: -0.005em; }
+  .head { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; }
+  .dir { margin: 3px 0 0; font-size: 14px; color: var(--muted); }
+  .note {
+    margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: color-mix(in srgb, var(--text) 88%, transparent);
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  }
+  .ticket[data-open="true"] .note { display: block; -webkit-line-clamp: unset; }
+  .vod { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+  .vod-none { font-size: 13px; color: var(--faint); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px;
+    border: 1px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 500;
+    color: var(--text); text-decoration: none;
+  }
+  .pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--d, var(--faint)); }
+  .pill.mine { border-color: var(--text); font-weight: 600; }
+  .more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .22s ease; }
+  .ticket[data-open="true"] .more { grid-template-rows: 1fr; }
+  .more-in { min-height: 0; overflow: hidden; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 12px; }
+  .btn {
+    height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--r-btn);
+    background: transparent; color: var(--text); font-weight: 600; font-size: 15px;
+    display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+  }
+  .btn.primary { background: var(--primary); color: var(--on-primary); border-color: transparent; }
+  .actions .btn:not(.quiet) { flex: 1 1 0; min-width: 104px; }
+  .btn.quiet { flex: 0 0 100%; justify-content: flex-start; height: 36px; padding: 0 2px; border-color: transparent; color: var(--muted); }
+  .btn.danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
+  .btn:active { opacity: .75; }
+  .alt-link { margin: 10px 0 0; font-size: 13px; }
+  .alt-link a { color: var(--muted); }
+
+  .more-btn { width: 100%; height: 44px; margin: 2px 0 6px; border: 1px dashed var(--line); border-radius: var(--r-btn); background: transparent; color: var(--muted); font-weight: 600; }
+  .empty { margin: 36px 0; padding: 0 8px; text-align: center; color: var(--muted); }
+  .empty p { margin: 0 0 14px; max-width: 34ch; margin-inline: auto; }
+  .foot { margin: 28px 0 0; font-size: 13px; color: var(--faint); text-align: center; }
+
+  /* toast */
+  #toast {
+    position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60;
+    transform: translate(-50%, 24px); opacity: 0; pointer-events: none;
+    display: flex; align-items: center; gap: 14px; max-width: min(560px, calc(100vw - 24px));
+    padding: 12px 14px 12px 16px; border-radius: 12px; background: var(--primary); color: var(--on-primary);
+    font-size: 15px; transition: transform .2s ease, opacity .2s ease;
+  }
+  #toast.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+  #toast button { flex: none; border: 0; background: none; padding: 6px 4px; font-weight: 700; text-decoration: underline; color: inherit; }
+
+  /* okna */
+  dialog {
+    width: min(560px, calc(100vw - 24px)); max-height: min(88vh, 780px); padding: 0; margin: auto;
+    border: 1px solid var(--line); border-radius: var(--r-sheet); background: var(--bg); color: var(--text);
+  }
+  dialog::backdrop { background: rgba(2, 10, 12, .6); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  @media (max-width: 640px) {
+    dialog { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: var(--r-sheet) var(--r-sheet) 0 0; border-bottom: 0; }
+  }
+  .sheet { padding: 18px var(--pad) calc(26px + env(safe-area-inset-bottom)); }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .sheet h2 { margin: 0; font: 700 26px/1.1 var(--serif); letter-spacing: -0.01em; }
+  .sheet section { padding: 18px 0; border-top: 1px solid var(--line); }
+  .sheet section:first-of-type { border-top: 0; }
+  .sheet h3 { margin: 0 0 4px; font: 600 17px/1.3 var(--sans); }
+  .hint { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; max-width: 60ch; }
+  .pillgrid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pillcheck input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .pillcheck span {
+    display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px;
+    border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-weight: 500;
+  }
+  .pillcheck span i { width: 9px; height: 9px; border-radius: 50%; background: var(--d); }
+  .pillcheck input:checked + span { background: var(--primary); color: var(--on-primary); border-color: transparent; }
+  .pillcheck input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 2px; }
+  .field { display: block; margin-bottom: 8px; }
+  .field span { display: block; margin-bottom: 6px; font-size: 14px; color: var(--muted); }
+  .field input { width: 100%; height: 44px; padding: 0 12px; font-size: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-btn); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .status { min-height: 1.4em; margin: 12px 0 0; font-size: 14.5px; color: var(--muted); }
+  .status.err { color: var(--danger); }
+  .status.ok { color: var(--seen); }
+  @media (prefers-color-scheme: dark) { .status.ok { color: #6fd0a2; } }
+  .spin { display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; border: 2px solid var(--line); border-top-color: var(--text); border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .pick-ticket .more { grid-template-rows: 1fr; }
+  .pick-ticket .note { display: block; -webkit-line-clamp: unset; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div>
+      <h1>Seans</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="tools">
+      <button class="icon-btn" id="btnPick" type="button" aria-label="Wylosuj film na dziś">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn" id="btnSettings" type="button" aria-label="Ustawienia">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="search">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Szukaj tytułu lub reżysera" aria-label="Szukaj">
+  </div>
+
+  <div class="controls">
+    <div class="tabs" id="tabs"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <main id="list" aria-live="off"></main>
+  <p class="foot">Dostępność w serwisach pochodzi z wiedzy AI i może być nieaktualna. Przy filmie jest też link do wyszukiwarki.</p>
+</div>
+
+<div id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastUndo" hidden>Cofnij</button></div>
+
+<dialog id="pick" aria-label="Wylosowany film"><div class="sheet" id="pickBody"></div></dialog>
+
+<dialog id="settings" aria-labelledby="stTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="stTitle">Ustawienia</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Zamknij"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+
+    <section id="secPlatforms">
+      <h3>Moje platformy</h3>
+      <p class="hint">Zaznacz serwisy, z których korzystasz. Filtr „Tylko moje platformy” pokaże wtedy filmy, które obejrzysz od ręki.</p>
+      <div class="pillgrid" id="platformBox"></div>
+    </section>
+
+    <section>
+      <h3>Nowe propozycje z IMDb</h3>
+      <p class="hint">Wyeksportuj oceny w IMDb (Your Ratings, menu ⋯, Export) i wgraj plik. AI ułoży nową listę pod Twój aktualny gust i pominie wszystko, co już oceniłeś.</p>
+      <label class="field"><span>Klucz API Anthropic</span>
+        <input id="apiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…">
+      </label>
+      <p class="hint">Klucz zostaje wyłącznie w tej przeglądarce. W konsoli Anthropic ustaw dla niego niski limit wydatków.</p>
+      <div class="row">
+        <label class="btn primary" for="csvInput">Wgraj ratings.csv</label>
+        <input class="vh" id="csvInput" type="file" accept=".csv,text/csv">
+        <button class="btn" id="cancelUpd" type="button" hidden>Anuluj</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <h3>Kopia zapasowa</h3>
+      <p class="hint">Przeglądarka może wyczyścić dane strony, której nie ma na ekranie głównym. Zapisz postęp w pliku i wczytaj go na innym urządzeniu.</p>
+      <div class="row">
+        <button class="btn" id="btnExport" type="button">Zapisz kopię</button>
+        <label class="btn" for="importInput">Wczytaj kopię</label>
+        <input class="vh" id="importInput" type="file" accept="application/json,.json">
+      </div>
+    </section>
+
+    <section>
+      <h3>Dane</h3>
+      <div class="row" style="margin-top:0">
+        <button class="btn" id="btnRestore" type="button">Przywróć ukryte</button>
+        <button class="btn danger" id="btnReset" type="button">Usuń wszystkie dane</button>
+      </div>
+    </section>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+
+/* ───────── Dane startowe ───────── */
+const DEFAULT_RECS = {
+  WAR: { label: "War", films: [
+    { title: "Das Boot", year: 1981, director: "Wolfgang Petersen", note: "Klaustrofobiczny thriller z okrętu podwodnego — podobna intensywność co Full Metal Jacket", vod: ["Max"] },
+    { title: "Come and See", year: 1985, director: "Elem Klimov", note: "Najbardziej brutalne kino wojenne jakie powstało — radziecki film o inwazji na Białoruś", vod: [] },
+    { title: "Letters from Iwo Jima", year: 2006, director: "Clint Eastwood", note: "Perspektywa japońska II WŚ — te same walory co Saving Private Ryan z innego kąta", vod: [] },
+    { title: "Dunkirk", year: 2017, director: "Christopher Nolan", note: "Skoro masz Oppenheimer i The Dark Knight — brakuje Ci tego w kolekcji", vod: ["Max"] },
+    { title: "The Pacific", year: 2010, director: "HBO", note: "Jeśli Band of Brothers było 10/10 — musisz to zobaczyć", vod: ["Max"] },
+    { title: "Platoon", year: 1986, director: "Oliver Stone", note: "Oscar za najlepszy film — Vietnam z perspektywy szeregowego, surowy i autentyczny", vod: [] },
+    { title: "Hacksaw Ridge", year: 2016, director: "Mel Gibson", note: "Prawdziwa historia sanitariusza bez broni na Okinawie — sceny walki niesamowite", vod: ["Netflix"] },
+    { title: "Paths of Glory", year: 1957, director: "Stanley Kubrick", note: "Kubrick + I Wojna Światowa — skoro Full Metal Jacket było u Ciebie wysoko, obowiązek", vod: ["Mubi"] },
+    { title: "The Thin Red Line", year: 1998, director: "Terrence Malick", note: "Poetyckie, filozoficzne kino wojenne — kontrast do realizmu Saving Private Ryan", vod: [] },
+    { title: "Generation Kill", year: 2008, director: "HBO", note: "Serial od twórców The Wire — Irak 2003, cyniczny i realistyczny", vod: ["Max"] },
+    { title: "Fury", year: 2014, director: "David Ayer", note: "Brad Pitt w czołgu — brutalny realizm II WŚ bez epickiego patosu", vod: ["Netflix"] },
+    { title: "Restrepo", year: 2010, director: "Tim Hetherington", note: "Dokument — rok z żołnierzami w Afganistanie, najbardziej prawdziwe kino wojenne", vod: [] },
+  ]},
+  CRIME: { label: "Crime", films: [
+    { title: "Donnie Brasco", year: 1997, director: "Mike Newell", note: "Al Pacino + Johnny Depp, undercover w mafii — gęsty klimat bliski The Sopranos", vod: [] },
+    { title: "Miller's Crossing", year: 1990, director: "Coen Brothers", note: "Skoro No Country for Old Men było 9/10 — to jest ich arcydzieło gangsterskie", vod: [] },
+    { title: "A Prophet", year: 2009, director: "Jacques Audiard", note: "Francuski odpowiednik The Wire — więzienna saga o wchodzeniu na szczyt", vod: ["Mubi"] },
+    { title: "Eastern Promises", year: 2007, director: "David Cronenberg", note: "Rosyjska mafia w Londynie — brutalny i elegancki jednocześnie", vod: [] },
+    { title: "Gomorrah", year: 2008, director: "Matteo Garrone", note: "Neapolitańska Kamorra — realistyczny jak City of God, ale we Włoszech", vod: ["Mubi"] },
+    { title: "The Friends of Eddie Coyle", year: 1973, director: "Peter Yates", note: "Zapomniane arcydzieło lat 70 — Robert Mitchum, brudny Boston, zero Hollywood", vod: [] },
+    { title: "Legend", year: 2015, director: "Brian Helgeland", note: "Tom Hardy gra obydwu braci Kray — londyńska mafia lat 60, bliskie Snatch klimatem", vod: ["Netflix"] },
+    { title: "Sexy Beast", year: 2000, director: "Jonathan Glazer", note: "Ben Kingsley jako najstraszniejszy gangster w historii kina — brytyjski i ostry", vod: [] },
+    { title: "Mesrine", year: 2008, director: "Jean-François Richet", note: "Dwuczęściowy epos o najgroźniejszym bandycie Europy — energia jak Scarface", vod: [] },
+    { title: "Animal Kingdom", year: 2010, director: "David Michôd", note: "Australijski odpowiednik The Sopranos — napięcie nie do zniesienia", vod: [] },
+    { title: "Killing Them Softly", year: 2012, director: "Andrew Dominik", note: "Brad Pitt, kryzys 2008 jako metafora — mroczny, inteligentny, niedoceniony", vod: [] },
+    { title: "The Drop", year: 2014, director: "Michaël R. Roskam", note: "Tom Hardy i Gandolfini w ostatniej roli — cichy, napięty, doskonały", vod: [] },
+  ]},
+  THRILLER: { label: "Thriller", films: [
+    { title: "Zodiac", year: 2007, director: "David Fincher", note: "Skoro Seven było 9/10 — dojrzały brat, obsesyjne śledztwo oparte na prawdziwej historii", vod: [] },
+    { title: "Prisoners", year: 2013, director: "Denis Villeneuve", note: "Mroczny, duszący — jeden z najlepszych thrillerów dekady", vod: ["Max", "Canal+"] },
+    { title: "Nightcrawler", year: 2014, director: "Dan Gilroy", note: "Jake Gyllenhaal w życiu najlepszej roli — LA nocą, niepokojąco wciągające", vod: ["Netflix"] },
+    { title: "Gone Girl", year: 2014, director: "David Fincher", note: "Manipulacyjne, czarne, inteligentne — Fincher w najlepszym wydaniu", vod: ["Disney+"] },
+    { title: "Sicario", year: 2015, director: "Denis Villeneuve", note: "War on drugs na granicy USA/Meksyk — klimatem bliski True Detective", vod: ["Canal+"] },
+    { title: "Enemy", year: 2013, director: "Denis Villeneuve", note: "Jake Gyllenhaal w podwójnej roli — Villeneuve w trybie Lynch/Kafki", vod: [] },
+    { title: "Wind River", year: 2017, director: "Taylor Sheridan", note: "Twórca Yellowstone w reżyserskim krześle — mroczny kryminał na rezerwacji Indian", vod: ["Amazon Prime Video"] },
+    { title: "The Wailing", year: 2016, director: "Na Hong-jin", note: "Koreański horror/thriller — jeśli Parasite był 9/10, to inny wymiar gatunku", vod: [] },
+    { title: "Uncut Gems", year: 2019, director: "Safdie Brothers", note: "Adam Sandler w roli życia — anxiety jako film, Safdie jak Scorsese na sterydach", vod: ["Netflix"] },
+    { title: "Calibre", year: 2018, director: "Matt Palmer", note: "Szkocki thriller o wypadku na polowaniu — napięcie jak u Villeneuve, mikrobudżet", vod: ["Netflix"] },
+    { title: "Breakdown", year: 1997, director: "Jonathan Mostow", note: "Zapomniana perła lat 90 — napięcie bez chwili oddechu od pierwszej sceny", vod: [] },
+    { title: "Bug", year: 2006, director: "William Friedkin", note: "Paranoiczny dramat w motelowym pokoju — twórca Egzorcysty w najlepszej formie", vod: [] },
+  ]},
+  DRAMA: { label: "Drama", films: [
+    { title: "Requiem for a Dream", year: 2000, director: "Darren Aronofsky", note: "Jeśli Fight Club i American Psycho były wysoko — to jest kolejny poziom", vod: ["Canal+"] },
+    { title: "The Master", year: 2012, director: "Paul Thomas Anderson", note: "Masz Boogie Nights i Licorice Pizza — brakuje Ci PTA w najlepszej formie", vod: ["Mubi"] },
+    { title: "A Separation", year: 2011, director: "Asghar Farhadi", note: "Irański film, Oscar — absolutnie wciągający dramat moralny", vod: ["Mubi"] },
+    { title: "Michael Clayton", year: 2007, director: "Tony Gilroy", note: "Corporate thriller z Clooneyem — klimat Network + The Firm", vod: ["Max"] },
+    { title: "12 Years a Slave", year: 2013, director: "Steve McQueen", note: "Brutalne, niekomfortowe, niezbędne — bliskie klimatem Twoim faworytom", vod: [] },
+    { title: "Amores Perros", year: 2000, director: "Alejandro González Iñárritu", note: "Meksykański odpowiednik Pulp Fiction — brutalne i piękne", vod: ["Mubi"] },
+    { title: "25th Hour", year: 2002, director: "Spike Lee", note: "Masz BlacKkKlansman wysoko — to najlepsza rzecz jaką Spike zrobił", vod: [] },
+    { title: "You Were Never Really Here", year: 2017, director: "Lynne Ramsay", note: "Joaquin Phoenix, 89 minut — jak Taxi Driver w XXI wieku", vod: ["Mubi"] },
+    { title: "Burning", year: 2018, director: "Lee Chang-dong", note: "Koreański dreszczowiec egzystencjalny — narastające napięcie, niezapomniane", vod: ["Mubi"] },
+    { title: "Hereditary", year: 2018, director: "Ari Aster", note: "Dramat rodzinny który zaczyna jako horror — Toni Collette w niesamowitej roli", vod: [] },
+    { title: "Elephant", year: 2003, director: "Gus Van Sant", note: "Palme d'Or — strzelanina w szkole pokazana bez sensacji, chłodna jak dokument", vod: ["Mubi"] },
+    { title: "In the Bedroom", year: 2001, director: "Todd Field", note: "Tragedia rodzinna i narastająca zemsta — jak Cormac McCarthy na ekranie", vod: [] },
+  ]},
+  COMEDY: { label: "Comedy", films: [
+    { title: "The Big Lebowski", year: 1998, director: "Coen Brothers", note: "Skoro In Bruges i Three Billboards wysoko — Coeni w trybie absurdalnym", vod: ["Canal+"] },
+    { title: "Adaptation", year: 2002, director: "Charlie Kaufman", note: "Meta-komedia o pisaniu scenariusza — podobny vibe co Punch-Drunk Love", vod: [] },
+    { title: "I, Tonya", year: 2017, director: "Craig Gillespie", note: "Mroczna komedia biograficzna — błyskotliwa narracja i świetna gra aktorska", vod: ["Amazon Prime Video"] },
+    { title: "Burn After Reading", year: 2008, director: "Coen Brothers", note: "Cyniczny, czarny humor — Coeni at their weirdest", vod: [] },
+    { title: "The Lobster", year: 2015, director: "Yorgos Lanthimos", note: "Skoro Poor Things było 9/10 — dystopijny czarny humor Lanthimosa w najczystszej formie", vod: ["Mubi"] },
+    { title: "The Death of Stalin", year: 2017, director: "Armando Iannucci", note: "Czarna komedia o śmierci Stalina — absurdalnie śmieszne, wybitnie napisane", vod: ["Canal+"] },
+    { title: "Four Lions", year: 2010, director: "Chris Morris", note: "Komedia o brytyjskich terrorystach — jeden z najśmieszniejszych filmów dekady", vod: [] },
+    { title: "Withnail and I", year: 1987, director: "Bruce Robinson", note: "Brytyjski klasyk kultu — dwóch bezrobotnych aktorów w Londynie lat 60", vod: [] },
+    { title: "Sorry to Bother You", year: 2018, director: "Boots Riley", note: "Surrealistyczna komedia o call center — w stylu Spike Lee, ale jeszcze dziwniejsza", vod: [] },
+    { title: "The Favourite", year: 2018, director: "Yorgos Lanthimos", note: "Dwór królewski XVIII w. jako pole bitwy — złośliwe i genialne", vod: ["Canal+"] },
+    { title: "Barton Fink", year: 1991, director: "Coen Brothers", note: "Pisarz w obskurnym hotelu — Coeni w trybie kafkowskim", vod: [] },
+    { title: "Bad Lieutenant", year: 1992, director: "Abel Ferrara", note: "Harvey Keitel w roli życia — czarny, bezkompromisowy, idealne dla Ciebie", vod: [] },
+  ]},
+  BIOGRAPHY: { label: "Biography", films: [
+    { title: "Downfall", year: 2004, director: "Oliver Hirschbiegel", note: "Ostatnie dni Hitlera w bunkrze — niesamowita kreacja Bruno Ganza", vod: ["Canal+"] },
+    { title: "Frost/Nixon", year: 2008, director: "Ron Howard", note: "Polityczny pojedynek — scenariusz Petera Morgana (autor The Crown)", vod: [] },
+    { title: "The Insider", year: 1999, director: "Michael Mann", note: "Skoro Heat wysoko — Mann o whistleblowerze w Big Tobacco", vod: [] },
+    { title: "Carlos", year: 2010, director: "Olivier Assayas", note: "5-godzinny epos o terroryście Carlosie Szakalu — energia jak Narcos", vod: ["Mubi"] },
+    { title: "Spotlight", year: 2015, director: "Tom McCarthy", note: "Dziennikarskie śledztwo ws. pedofilii w Kościele — druzgocące jak The Wire", vod: ["Netflix"] },
+    { title: "Raging Bull", year: 1980, director: "Martin Scorsese", note: "Skoro GoodFellas było 9/10 — Scorsese w jeszcze ciemniejszym wydaniu", vod: ["Canal+"] },
+    { title: "Munich", year: 2005, director: "Steven Spielberg", note: "Zamach olimpijski 1972 — powściągliwy i zimny jak najlepszy Spielberg", vod: [] },
+    { title: "The Assassination of Jesse James", year: 2007, director: "Andrew Dominik", note: "Western-biografia, hipnotyczny — jeśli Deadwood i Yellowstone wysoko", vod: [] },
+    { title: "All the President's Men", year: 1976, director: "Alan J. Pakula", note: "Watergate od środka — klasyk dziennikarskiego thrilleru", vod: [] },
+    { title: "Capote", year: 2005, director: "Bennett Miller", note: "Philip Seymour Hoffman w roli życia — jak pisał Z zimną krwią i co go to kosztowało", vod: [] },
+    { title: "Foxcatcher", year: 2014, director: "Bennett Miller", note: "Steve Carell bez rozpoznania jako psychopatyczny miliarder — zimny i prawdziwy", vod: ["Canal+"] },
+    { title: "I, Daniel Blake", year: 2016, director: "Ken Loach", note: "Palme d'Or — brytyjski system socjalny miażdży zwykłego człowieka", vod: ["Mubi"] },
+  ]},
+};
+
+/* ───────── Konfiguracja ───────── */
+const STORE_KEY = 'filmy.v2';
+const MODEL = 'claude-sonnet-5-5';
+const PAGE = 5;
+
+const PLATFORMS = {
+  'Netflix':            { dot: '#e50914', url: t => `https://www.netflix.com/search?q=${encodeURIComponent(t)}` },
+  'Max':                { dot: '#3b5bff', url: t => `https://www.max.com/pl/pl/search?q=${encodeURIComponent(t)}` },
+  'Disney+':            { dot: '#2f6bff', url: t => `https://www.disneyplus.com/pl-pl/search?q=${encodeURIComponent(t)}` },
+  'Amazon Prime Video': { dot: '#00a8e0', url: t => `https://www.amazon.pl/s?k=${encodeURIComponent(t)}&i=instant-video` },
+  'Apple TV+':          { dot: '#a6a6a6', url: t => `https://tv.apple.com/pl/search?term=${encodeURIComponent(t)}` },
+  'Canal+':             { dot: '#f2f2f2', url: t => `https://www.canalplus.com/pl/szukaj/?q=${encodeURIComponent(t)}` },
+  'Polsat Box Go':      { dot: '#e4001b', url: t => `https://polsatboxgo.pl/szukaj?query=${encodeURIComponent(t)}` },
+  'Player.pl':          { dot: '#ff6a1a', url: t => `https://player.pl/szukaj/${encodeURIComponent(t)}` },
+  'Mubi':               { dot: '#7c8a93', url: t => `https://mubi.com/pl/films?q=${encodeURIComponent(t)}` },
+};
+
+const GENRE_COLOR = {
+  WAR: '#cf5c4b', CRIME: '#d8b04a', THRILLER: '#9a7be0', DRAMA: '#5b9bd5', COMEDY: '#5bbf8a',
+  BIOGRAPHY: '#d47fa6', 'SCI-FI': '#46b6c9', MYSTERY: '#8fa3b0', WESTERN: '#c9854a', HISTORY: '#a68b5b',
+  HORROR: '#c4506b', ACTION: '#e0894a', ROMANCE: '#e08aa0', ADVENTURE: '#7fb85a', FANTASY: '#7a8ae0',
+};
+const GENRE_PL = {
+  WAR: 'Wojenne', CRIME: 'Kryminał', THRILLER: 'Thriller', DRAMA: 'Dramat', COMEDY: 'Komedia',
+  BIOGRAPHY: 'Biografie', 'SCI-FI': 'Sci-fi', MYSTERY: 'Tajemnica', WESTERN: 'Western', HISTORY: 'Historyczne',
+  HORROR: 'Horror', ACTION: 'Akcja', ROMANCE: 'Romans', ADVENTURE: 'Przygodowe', FANTASY: 'Fantasy',
+  MUSIC: 'Muzyczne', DOCUMENTARY: 'Dokument', SPORT: 'Sportowe', ANIMATION: 'Animacja', FAMILY: 'Familijne',
+};
+
+/* ───────── Narzędzia ───────── */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fold = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/gi, 'l').toLowerCase();
+const slug = s => fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const plural = (n, [one, few, many]) => n === 1 ? one : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? few : many;
+const gColor = k => GENRE_COLOR[k] || (() => { let h = 0; for (const c of String(k)) h = (h * 31 + c.charCodeAt(0)) % 360; return `hsl(${h} 55% 62%)`; })();
+const fmtDate = s => { if (!s) return ''; const d = new Date(s); return isNaN(d) ? String(s) : d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }); };
+
+/* ───────── Stan i zapis ───────── */
+let storageOK = true;
+const blank = () => ({ v: 2, marks: {}, recs: null, updated: null, platforms: [], apiKey: '' });
+
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    if (s && s.v === 2) return { ...blank(), ...s, marks: s.marks || {}, platforms: s.platforms || [] };
+  } catch {}
+  return migrate();
+}
+
+// Przenosi dane z wcześniejszych wersji aplikacji (klucze: recs, seen, lastUpdated).
+function migrate() {
+  const st = blank();
+  try {
+    const oldRecs = JSON.parse(localStorage.getItem('recs') || 'null');
+    const oldSeen = JSON.parse(localStorage.getItem('seen') || '{}');
+    const upd = localStorage.getItem('lastUpdated');
+    if (oldRecs && typeof oldRecs === 'object') st.recs = oldRecs;
+    if (upd) st.updated = upd;
+    const index = {};
+    const add = recs => Object.entries(recs).forEach(([g, v]) => (v.films || []).forEach(f => { index[slug(f.title)] ??= { ...f, genre: g, genreLabel: v.label || g }; }));
+    add(st.recs || DEFAULT_RECS); add(DEFAULT_RECS);
+    for (const k of Object.keys(oldSeen || {})) {
+      if (!oldSeen[k]) continue;
+      const [g, ...rest] = k.split('::'); const title = rest.join('::'); const id = slug(title);
+      if (!id) continue;
+      st.marks[id] = { status: 'seen', ts: Date.now(), film: index[id] || { title, genre: g } };
+    }
+  } catch {}
+  return st;
+}
+
+let state = load();
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+  catch { if (storageOK) { storageOK = false; toast('Przeglądarka nie zapisuje danych. Dodaj aplikację do ekranu głównego.'); } }
+}
+try { navigator.storage?.persist?.(); } catch {}
+
+const ui = { tab: 'todo', genre: 'ALL', query: '', onlyMine: false, openId: null, showAll: {}, lastPick: null };
+
+/* ───────── Dane o filmach ───────── */
+const recsMap = () => state.recs || DEFAULT_RECS;
+const genreLabel = (k, fb) => GENRE_PL[k] || fb || k;
+function allFilms() {
+  const out = [];
+  for (const [g, v] of Object.entries(recsMap()))
+    for (const f of v.films || []) out.push({ ...f, genre: g, genreLabel: genreLabel(g, v.label), id: slug(f.title) });
+  return out;
+}
+const snapshot = f => ({ title: f.title, year: f.year, director: f.director, note: f.note, vod: f.vod || [], genre: f.genre, genreLabel: f.genreLabel });
+function findFilm(id) {
+  const m = state.marks[id];
+  if (m && m.film) return { ...m.film, id, genreLabel: genreLabel(m.film.genre, m.film.genreLabel) };
+  return allFilms().find(f => f.id === id);
+}
+const mineOk = f => (f.vod || []).some(p => state.platforms.includes(p));
+const passes = f => {
+  if (ui.onlyMine && !mineOk(f)) return false;
+  const q = fold(ui.query.trim());
+  return !q || fold(`${f.title} ${f.director} ${f.note}`).includes(q);
+};
+function counts() {
+  const todo = allFilms().filter(f => !state.marks[f.id]).length;
+  let later = 0, seen = 0;
+  for (const m of Object.values(state.marks)) { if (m.status === 'later') later++; else if (m.status === 'seen') seen++; }
+  return { todo, later, seen };
+}
+const hiddenCount = () => Object.values(state.marks).filter(m => m.status === 'no').length;
+
+/* ───────── Akcje ───────── */
+let toastTimer, undoFn;
+function toast(msg, undo) {
+  $('#toastMsg').textContent = msg; undoFn = undo || null; $('#toastUndo').hidden = !undo;
+  $('#toast').classList.add('show'); clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('#toast').classList.remove('show'), undo ? 6500 : 3500);
+}
+$('#toastUndo').addEventListener('click', () => { const f = undoFn; $('#toast').classList.remove('show'); if (f) f(); });
+
+const ACT_MSG = { seen: 'w obejrzanych', later: 'na liście „Na później”', no: 'ukryty', back: 'wrócił na listę' };
+function act(id, action) {
+  const f = findFilm(id); if (!f) return;
+  const prev = state.marks[id] ? { ...state.marks[id] } : null;
+  const run = () => {
+    if (action === 'back') delete state.marks[id];
+    else state.marks[id] = { status: action, ts: Date.now(), film: snapshot(f) };
+    if (ui.openId === id) ui.openId = null;
+    save(); render();
+    toast(`„${f.title}” ${ACT_MSG[action]}`, () => {
+      if (prev) state.marks[id] = prev; else delete state.marks[id];
+      save(); render();
+    });
+  };
+  const el = $(`#list .slot[data-id="${CSS.escape(id)}"]`);
+  if (el && !reduceMotion) { el.classList.add('leaving'); setTimeout(run, 220); } else run();
+}
+
+function setOpen(id) {
+  ui.openId = ui.openId === id ? null : id;
+  $$('#list .ticket').forEach(t => {
+    const o = t.dataset.id === ui.openId;
+    t.dataset.open = String(o);
+    t.querySelector('.head')?.setAttribute('aria-expanded', String(o));
+    const more = t.querySelector('.more-in'); if (more) more.inert = !o;
+    if (o) setTimeout(() => t.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' }), 240);
+  });
+}
+
+/* ───────── Widok ───────── */
+function vodPills(f) {
+  if (!f.vod || !f.vod.length) return '<li class="vod-none">Brak w polskich serwisach</li>';
+  return f.vod.map(p => {
+    const meta = PLATFORMS[p]; if (!meta) return '';
+    const mine = state.platforms.includes(p);
+    return `<li><a class="pill${mine ? ' mine' : ''}" style="--d:${meta.dot}" href="${esc(meta.url(f.title))}" target="_blank" rel="noopener noreferrer"${mine ? ' aria-label="' + esc(p) + ', Twoja platforma"' : ''}><i></i>${esc(p)}</a></li>`;
+  }).join('');
+}
+
+function actionsFor(tab) {
+  if (tab === 'later') return '<button class="btn primary" type="button" data-act="seen">Widziałem</button><button class="btn quiet" type="button" data-act="back">Wróć na listę</button>';
+  if (tab === 'seen') return '<button class="btn" type="button" data-act="back">Przywróć na listę</button>';
+  return '<button class="btn primary" type="button" data-act="seen">Widziałem</button><button class="btn" type="button" data-act="later">Na później</button><button class="btn quiet" type="button" data-act="no">Nie dla mnie</button>';
+}
+
+function ticketHTML(f, tab, opts = {}) {
+  const open = opts.pick || ui.openId === f.id;
+  const g = f.genre || '';
+  const gq = encodeURIComponent(`${f.title} ${f.year || ''} film gdzie obejrzeć`);
+  return `<article class="ticket${opts.pick ? ' pick-ticket' : ''}" data-id="${esc(f.id)}" data-open="${open}" style="--g:${gColor(g)}">
+    <div class="stub"><span class="yr">${esc(f.year || '–')}</span><span class="gn">${esc(f.genreLabel || genreLabel(g))}</span></div>
+    <div class="body">
+      <h3 class="title"><button class="head" type="button" aria-expanded="${open}">${esc(f.title)}</button></h3>
+      <p class="dir">${f.director ? 'reż. ' + esc(f.director) : ''}</p>
+      <p class="note">${esc(f.note)}</p>
+      <ul class="vod">${vodPills(f)}</ul>
+      <div class="more"><div class="more-in"${open ? '' : ' inert'}>
+        <div class="actions">${opts.pick ? actionsFor('todo') + '<button class="btn" type="button" data-reroll>Losuj jeszcze raz</button>' : actionsFor(tab)}</div>
+        <p class="alt-link"><a href="https://www.google.com/search?q=${gq}" target="_blank" rel="noopener noreferrer">Sprawdź w wyszukiwarce, gdzie obejrzeć</a></p>
+      </div></div>
+    </div>
+  </article>`;
+}
+
+function slotHTML(f, tab) {
+  const labels = tab === 'todo' ? ['Widziałem', 'Nie dla mnie'] : tab === 'later' ? ['Widziałem', 'Wróć na listę'] : ['', 'Przywróć'];
+  return `<li class="slot" data-id="${esc(f.id)}"><div class="slot-in">
+    <div class="reveal" aria-hidden="true"><span class="rl">${labels[0]}</span><span class="rr">${labels[1]}</span></div>
+    ${ticketHTML(f, tab)}
+  </div></li>`;
+}
+
+function renderHeader() {
+  const c = counts();
+  $('#sub').innerHTML = `${c.todo} ${plural(c.todo, ['propozycja', 'propozycje', 'propozycji'])} do obejrzenia<small>${state.updated ? 'Lista z ' + esc(fmtDate(state.updated)) : 'Lista startowa'}</small>`;
+}
+
+function genreKeys() {
+  const keys = new Set(Object.keys(recsMap()));
+  for (const m of Object.values(state.marks)) if (m.film?.genre && m.status !== 'no') keys.add(m.film.genre);
+  return [...keys];
+}
+
+function renderControls() {
+  const c = counts();
+  $('#tabs').innerHTML = [['todo', 'Do obejrzenia', c.todo], ['later', 'Na później', c.later], ['seen', 'Obejrzane', c.seen]]
+    .map(([k, l, n]) => `<button type="button" data-tab="${k}" aria-pressed="${ui.tab === k}">${l}<span class="n">${n}</span></button>`).join('');
+
+  const pool = ui.tab === 'todo'
+    ? allFilms().filter(f => !state.marks[f.id] && (!ui.onlyMine || mineOk(f)))
+    : Object.entries(state.marks).filter(([, m]) => m.status === ui.tab).map(([id, m]) => ({ ...m.film, id })).filter(f => !ui.onlyMine || mineOk(f));
+  const per = {}; for (const f of pool) per[f.genre] = (per[f.genre] || 0) + 1;
+  const chip = (k, label, n) => `<button class="chip" type="button" data-genre="${esc(k)}" style="--g:${k === 'ALL' ? 'var(--text)' : gColor(k)}" aria-pressed="${ui.genre === k}">${k === 'ALL' ? '' : '<i></i>'}${esc(label)} <span class="n">${n}</span></button>`;
+  const chipsEl = $('#chips'); const sl = chipsEl.scrollLeft;
+  chipsEl.innerHTML =
+    `<button class="chip mine" type="button" data-mine aria-pressed="${ui.onlyMine}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Tylko moje platformy</button><span class="sep" aria-hidden="true"></span>` +
+    chip('ALL', 'Wszystkie', pool.length) +
+    genreKeys().map(k => chip(k, genreLabel(k, recsMap()[k]?.label), per[k] || 0)).join('');
+  chipsEl.scrollLeft = sl;
+}
+
+function emptyHTML() {
+  if (ui.query.trim()) return `<div class="empty"><p>Nic nie pasuje do „${esc(ui.query.trim())}”.</p></div>`;
+  if (ui.onlyMine) return '<div class="empty"><p>Żadna z tych propozycji nie jest w Twoich serwisach. Wyłącz filtr albo dodaj kolejne platformy.</p><button class="btn" type="button" data-open-settings>Zmień platformy</button></div>';
+  if (ui.tab === 'later') return '<div class="empty"><p>Nic tu jeszcze nie ma. Dotknij „Na później” przy filmie, który chcesz zachować.</p></div>';
+  if (ui.tab === 'seen') return '<div class="empty"><p>Nic jeszcze nie oznaczono jako obejrzane. Przesuń film w prawo albo dotknij „Widziałem”.</p></div>';
+  return '<div class="empty"><p>Wszystko z tej listy jest odhaczone. Wgraj nowe oceny z IMDb, a dostaniesz świeże propozycje.</p><button class="btn primary" type="button" data-open-settings>Wgraj oceny</button></div>';
+}
+
+function renderList() {
+  const root = $('#list'); let html = '';
+  if (ui.tab === 'todo') {
+    const searching = !!ui.query.trim();
+    for (const [g, v] of Object.entries(recsMap())) {
+      if (ui.genre !== 'ALL' && ui.genre !== g) continue;
+      const films = (v.films || []).map(f => ({ ...f, genre: g, genreLabel: genreLabel(g, v.label), id: slug(f.title) })).filter(f => !state.marks[f.id] && passes(f));
+      if (!films.length) continue;
+      const limit = searching || ui.showAll[g] ? Infinity : PAGE;
+      const shown = films.slice(0, limit);
+      if (ui.genre === 'ALL') html += `<h2 class="gh" style="--g:${gColor(g)}"><i></i>${esc(genreLabel(g, v.label))}<span>${films.length}</span></h2>`;
+      html += `<ul class="tickets">${shown.map(f => slotHTML(f, 'todo')).join('')}</ul>`;
+      if (films.length > shown.length) html += `<button class="more-btn" type="button" data-more="${esc(g)}">Pokaż pozostałe (${films.length - shown.length})</button>`;
+    }
+  } else {
+    const items = Object.entries(state.marks).filter(([, m]) => m.status === ui.tab).sort((a, b) => b[1].ts - a[1].ts)
+      .map(([id, m]) => ({ ...m.film, id, genreLabel: genreLabel(m.film.genre, m.film.genreLabel) }))
+      .filter(f => (ui.genre === 'ALL' || f.genre === ui.genre) && passes(f));
+    if (items.length) html = `<ul class="tickets">${items.map(f => slotHTML(f, ui.tab)).join('')}</ul>`;
+  }
+  root.innerHTML = html || emptyHTML();
+}
+
+function renderSettings() {
+  $('#platformBox').innerHTML = Object.entries(PLATFORMS).map(([p, m]) =>
+    `<label class="pillcheck"><input type="checkbox" value="${esc(p)}"${state.platforms.includes(p) ? ' checked' : ''}><span style="--d:${m.dot}"><i></i>${esc(p)}</span></label>`).join('');
+  $('#apiKey').value = state.apiKey || '';
+  const n = hiddenCount(); $('#btnRestore').textContent = n ? `Przywróć ukryte (${n})` : 'Przywróć ukryte'; $('#btnRestore').disabled = !n;
+}
+
+function render() { renderHeader(); renderControls(); renderList(); }
+
+/* ───────── Zdarzenia: lista ───────── */
+const list = $('#list');
+let drag = null, suppressClick = false;
+
+list.addEventListener('click', e => {
+  if (suppressClick) { e.preventDefault(); e.stopPropagation(); return; }
+  const a = e.target.closest('[data-act]');
+  if (a) { act(a.closest('[data-id]').dataset.id, a.dataset.act); return; }
+  const more = e.target.closest('[data-more]');
+  if (more) { ui.showAll[more.dataset.more] = true; renderList(); return; }
+  if (e.target.closest('[data-open-settings]')) { openSettings(); return; }
+  if (e.target.closest('a')) return;
+  const t = e.target.closest('.ticket'); if (t) setOpen(t.dataset.id);
+}, true);
+
+list.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  const t = e.target.closest('.ticket'); if (!t || e.target.closest('a, [data-act]')) return;
+  drag = { el: t, slot: t.closest('.slot'), id: t.dataset.id, x: e.clientX, y: e.clientY, dx: 0, locked: false };
+});
+const swipeMap = () => ui.tab === 'todo' ? { right: 'seen', left: 'no' } : ui.tab === 'later' ? { right: 'seen', left: 'back' } : { right: null, left: 'back' };
+window.addEventListener('pointermove', e => {
+  if (!drag) return;
+  let dx = e.clientX - drag.x; const dy = e.clientY - drag.y;
+  if (!drag.locked) {
+    if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+    if (Math.abs(dx) < 10) return;
+    drag.locked = true; drag.el.classList.add('dragging'); try { drag.el.setPointerCapture(e.pointerId); } catch {}
+  }
+  const map = swipeMap();
+  if ((dx > 0 && !map.right) || (dx < 0 && !map.left)) dx *= 0.15;
+  drag.dx = dx; drag.el.style.transform = `translateX(${dx}px)`;
+  drag.slot.dataset.dir = dx > 8 ? 'right' : dx < -8 ? 'left' : '';
+});
+function endDrag(cancel) {
+  if (!drag) return; const d = drag; drag = null;
+  if (!d.locked) return;
+  suppressClick = true; setTimeout(() => { suppressClick = false; }, 0);
+  const map = swipeMap(), th = Math.min(110, d.el.offsetWidth * 0.28);
+  const action = cancel ? null : d.dx > th ? map.right : d.dx < -th ? map.left : null;
+  d.el.classList.remove('dragging');
+  if (action) {
+    d.el.style.transition = 'transform .18s ease'; d.el.style.transform = `translateX(${d.dx > 0 ? 110 : -110}%)`;
+    act(d.id, action);
+  } else {
+    d.el.style.transition = 'transform .2s ease'; d.el.style.transform = ''; d.slot.dataset.dir = '';
+    setTimeout(() => { d.el.style.transition = ''; }, 220);
+  }
+}
+window.addEventListener('pointerup', () => endDrag(false));
+window.addEventListener('pointercancel', () => endDrag(true));
+
+/* ───────── Zdarzenia: sterowanie ───────── */
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]'); if (!b) return;
+  ui.tab = b.dataset.tab; ui.genre = 'ALL'; ui.openId = null; render(); scrollTo({ top: 0 });
+});
+$('#chips').addEventListener('click', e => {
+  if (e.target.closest('[data-mine]')) {
+    if (!state.platforms.length) { openSettings('secPlatforms'); return; }
+    ui.onlyMine = !ui.onlyMine; render(); return;
+  }
+  const b = e.target.closest('[data-genre]'); if (!b) return;
+  ui.genre = b.dataset.genre; ui.openId = null; render();
+});
+$('#q').addEventListener('input', debounce(e => { ui.query = e.target.value; renderList(); renderControls(); }, 120));
+
+/* ───────── Losowanie ───────── */
+function pickPool() { return allFilms().filter(f => !state.marks[f.id] && (ui.genre === 'ALL' || f.genre === ui.genre) && (!ui.onlyMine || mineOk(f))); }
+function doPick() {
+  const pool = pickPool();
+  if (!pool.length) { toast('Brak propozycji przy tych filtrach'); return; }
+  let f; do { f = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && f.id === ui.lastPick);
+  ui.lastPick = f.id;
+  $('#pickBody').innerHTML = `<div class="sheet-head"><h2>Na dziś wieczór</h2><button class="icon-btn" type="button" data-close aria-label="Zamknij"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>${ticketHTML(f, 'todo', { pick: true })}`;
+  if (!$('#pick').open) $('#pick').showModal();
+}
+$('#btnPick').addEventListener('click', doPick);
+$('#pick').addEventListener('click', e => {
+  if (e.target === e.currentTarget || e.target.closest('[data-close]')) { $('#pick').close(); return; }
+  if (e.target.closest('[data-reroll]')) { doPick(); return; }
+  const a = e.target.closest('[data-act]');
+  if (a) { const id = a.closest('[data-id]').dataset.id; $('#pick').close(); act(id, a.dataset.act); }
+});
+
+/* ───────── Ustawienia ───────── */
+function openSettings(scrollTo) {
+  renderSettings(); setStatus('');
+  if (!$('#settings').open) $('#settings').showModal();
+  if (scrollTo) setTimeout(() => $('#' + scrollTo)?.scrollIntoView({ block: 'start' }), 30);
+}
+$('#btnSettings').addEventListener('click', () => openSettings());
+$('#settings').addEventListener('click', e => { if (e.target === e.currentTarget || e.target.closest('[data-close]')) $('#settings').close(); });
+$('#settings').addEventListener('close', render);
+$('#platformBox').addEventListener('change', () => {
+  state.platforms = $$('#platformBox input:checked').map(i => i.value);
+  if (!state.platforms.length) ui.onlyMine = false;
+  save();
+});
+$('#apiKey').addEventListener('change', e => { state.apiKey = e.target.value.trim(); save(); });
+
+function setStatus(msg, kind = '', busy = false) {
+  const el = $('#status'); el.className = 'status' + (kind ? ' ' + kind : '');
+  el.innerHTML = (busy ? '<span class="spin"></span>' : '') + esc(msg);
+}
+
+$('#btnExport').addEventListener('click', () => {
+  const data = { v: 2, exportedAt: new Date().toISOString(), marks: state.marks, recs: state.recs, updated: state.updated, platforms: state.platforms };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: `seans-kopia-${new Date().toISOString().slice(0, 10)}.json` });
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+});
+$('#importInput').addEventListener('change', async e => {
+  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  try {
+    const d = JSON.parse(await file.text());
+    if (!d || d.v !== 2 || typeof d.marks !== 'object') throw new Error();
+    if (!confirm('Wczytanie kopii zastąpi obecny postęp. Kontynuować?')) return;
+    state = { ...blank(), marks: d.marks, recs: d.recs || null, updated: d.updated || null, platforms: Array.isArray(d.platforms) ? d.platforms : [], apiKey: state.apiKey };
+    save(); renderSettings(); render(); toast('Kopia wczytana');
+  } catch { toast('To nie jest plik kopii z tej aplikacji'); }
+});
+$('#btnRestore').addEventListener('click', () => {
+  for (const [id, m] of Object.entries(state.marks)) if (m.status === 'no') delete state.marks[id];
+  save(); renderSettings(); render(); toast('Ukryte filmy wróciły na listę');
+});
+$('#btnReset').addEventListener('click', () => {
+  if (!confirm('Usunąć cały postęp, listę i ustawienia z tego urządzenia?')) return;
+  try { ['recs', 'seen', 'unlocked', 'lastUpdated', 'vodCache', STORE_KEY].forEach(k => localStorage.removeItem(k)); } catch {}
+  location.reload();
+});
+
+/* ───────── Aktualizacja listy z IMDb ───────── */
+function parseCSV(text) {
+  text = text.replace(/^\uFEFF/, '');
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); cur = ''; if (row.some(x => x !== '')) rows.push(row); row = []; }
+    else cur += c;
+  }
+  row.push(cur); if (row.some(x => x !== '')) rows.push(row);
+  if (!rows.length) return [];
+  const head = rows.shift().map(h => h.trim()), ix = n => head.indexOf(n);
+  const I = { title: ix('Title'), rating: ix('Your Rating'), year: ix('Year'), genres: ix('Genres'), dirs: ix('Directors') };
+  if (I.title < 0 || I.rating < 0) throw new Error('To nie wygląda na eksport ocen z IMDb (brakuje kolumn Title i Your Rating).');
+  const list = s => (s || '').split(',').map(x => x.trim()).filter(Boolean);
+  return rows.map(r => ({ title: (r[I.title] || '').trim(), rating: parseFloat(r[I.rating]) || 0, year: parseInt(r[I.year]) || 0, genres: list(r[I.genres]), directors: list(r[I.dirs]) }))
+    .filter(m => m.title && m.rating);
+}
+
+function analyze(movies) {
+  const g = {}, d = {};
+  for (const m of movies) {
+    for (const x of m.genres) { g[x] ??= { n: 0, s: 0 }; g[x].n++; g[x].s += m.rating; }
+    for (const x of m.directors) d[x] = (d[x] || 0) + 1;
+  }
+  const genres = Object.entries(g).filter(([, v]) => v.n >= 3)
+    .map(([name, v]) => ({ name, n: v.n, avg: v.s / v.n, score: (v.s / v.n) * Math.log2(v.n + 1) })).sort((a, b) => b.score - a.score);
+  // wyraźne ulubione gatunki (wysoka średnia przy sensownej liczbie ocen) idą pierwsze, resztę dobiera ranking
+  const favs = genres.filter(x => x.avg >= 8.5 && x.n >= 6);
+  const pick = [...favs, ...genres.filter(x => !favs.includes(x))].slice(0, 6).map(x => x.name);
+  return {
+    total: movies.length, avg: movies.reduce((s, m) => s + m.rating, 0) / movies.length,
+    genres: genres.slice(0, 8), pick,
+    directors: Object.entries(d).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([x]) => x),
+    loved: movies.filter(m => m.rating >= 9).map(m => m.title).slice(0, 25),
+    liked: movies.filter(m => m.rating >= 8 && m.rating < 9).map(m => m.title).slice(0, 35),
+  };
+}
+
+function buildPrompt(p, excluded) {
+  return `Jesteś ekspertem filmowym. Na podstawie profilu widza ułóż rekomendacje filmów i seriali.
+
+PROFIL
+- Liczba ocen: ${p.total}, średnia: ${p.avg.toFixed(1)}/10 (ocenia selektywnie)
+- Gatunki wg gustu: ${p.genres.map(g => `${g.name} (${g.n} ocen, śr. ${g.avg.toFixed(1)})`).join(', ')}
+- Reżyserzy, których ogląda najczęściej: ${p.directors.join(', ') || 'brak wyraźnych'}
+- Oceny 9-10: ${p.loved.join(', ')}
+- Oceny 8: ${p.liked.join(', ')}
+
+JUŻ OBEJRZANE LUB ODRZUCONE, NIE PROPONUJ ŻADNEGO Z NICH:
+${excluded.join('; ')}
+
+ZADANIE
+Dla każdego z tych gatunków: ${p.pick.join(', ')} zaproponuj po 12 tytułów.
+
+ZASADY
+1. Żaden tytuł z listy wykluczonych.
+2. Propozycje mają trafiać w gust TEGO widza, a nie w ogólną listę „najlepszych filmów”. Chętnie sięgaj po kino europejskie, azjatyckie i niezależne, jeśli pasuje do profilu.
+3. "note": jedno zdanie po polsku, konkretne uzasadnienie dla tego widza.
+4. "vod": kompletna lista polskich serwisów z subskrypcją, w których tytuł jest dostępny. Dozwolone nazwy: ${Object.keys(PLATFORMS).join(', ')}. Jeśli nie masz pewności albo tytułu nie ma w żadnym z nich, wpisz [].
+5. "key": angielska nazwa gatunku wielkimi literami (np. CRIME, WAR, SCI-FI), "label": nazwa po angielsku.
+
+Odpowiedz wyłącznie obiektem JSON, bez markdown i bez komentarzy:
+{"genres":[{"key":"CRIME","label":"Crime","films":[{"title":"","year":2000,"director":"","note":"","vod":["Netflix"]}]}]}`;
+}
+
+async function askClaude(prompt, signal) {
+  let res;
+  try {
+    res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST', signal,
+      headers: { 'content-type': 'application/json', 'x-api-key': state.apiKey, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: MODEL, max_tokens: 8000, messages: [{ role: 'user', content: prompt }] }),
+    });
+  } catch (e) { if (e.name === 'AbortError') throw e; throw new Error('Brak połączenia z API. Sprawdź internet i spróbuj ponownie.'); }
+  if (!res.ok) {
+    let msg = `Błąd API (${res.status}).`; try { msg = (await res.json()).error?.message || msg; } catch {}
+    throw new Error(res.status === 401 ? 'Klucz API jest nieprawidłowy.' : msg);
+  }
+  const data = await res.json();
+  if (data.stop_reason === 'max_tokens') throw new Error('Odpowiedź AI została ucięta. Spróbuj jeszcze raz.');
+  const text = (data.content || []).map(b => b.text || '').join('');
+  const a = text.indexOf('{'), b = text.lastIndexOf('}');
+  try { return JSON.parse(text.slice(a, b + 1)); } catch { throw new Error('AI zwróciło odpowiedź w nieoczekiwanym formacie. Spróbuj jeszcze raz.'); }
+}
+
+function sanitize(result, exclude) {
+  const out = {}; let kept = 0, dropped = 0;
+  for (const g of result.genres || []) {
+    const key = String(g.key || g.label || '').toUpperCase().replace(/[^A-Z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+    if (!key) continue;
+    const films = [], seenIds = new Set();
+    for (const f of g.films || []) {
+      const title = String(f.title || '').trim(), id = slug(title);
+      if (!title || seenIds.has(id)) continue;
+      if (exclude.has(id)) { dropped++; continue; }
+      seenIds.add(id); kept++;
+      films.push({ title, year: parseInt(f.year) || '', director: String(f.director || ''), note: String(f.note || ''), vod: (Array.isArray(f.vod) ? f.vod : []).filter(p => PLATFORMS[p]) });
+    }
+    if (films.length) out[key] = { label: String(g.label || key), films };
+  }
+  if (!kept) throw new Error('AI nie zwróciło żadnych nowych propozycji.');
+  return { out, kept, dropped };
+}
+
+let abortCtl = null;
+function setBusy(b) { $('#cancelUpd').hidden = !b; $('#csvInput').disabled = b; $('label[for="csvInput"]').style.opacity = b ? .5 : ''; }
+$('#cancelUpd').addEventListener('click', () => abortCtl?.abort());
+$('#csvInput').addEventListener('change', async e => {
+  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  if (!state.apiKey) { setStatus('Najpierw wklej klucz API Anthropic powyżej.', 'err'); $('#apiKey').focus(); return; }
+  abortCtl = new AbortController(); setBusy(true);
+  try {
+    setStatus('Czytam plik…', '', true);
+    const movies = parseCSV(await file.text());
+    if (movies.length < 10) throw new Error('W pliku jest za mało ocen. Wyeksportuj całą listę z „Your Ratings” w IMDb.');
+    const profile = analyze(movies);
+    const watched = new Set(movies.map(m => slug(m.title)));
+    const markedTitles = Object.values(state.marks).filter(m => m.status === 'seen' || m.status === 'no').map(m => m.film?.title).filter(Boolean);
+    markedTitles.forEach(t => watched.add(slug(t)));
+    const excluded = [...new Set([...movies.map(m => m.title), ...markedTitles])];
+    setStatus(`Znalazłem ${movies.length} ${plural(movies.length, ['ocenę', 'oceny', 'ocen'])}. AI układa nową listę, to potrwa około minuty…`, '', true);
+    const result = await askClaude(buildPrompt(profile, excluded), abortCtl.signal);
+    const { out, kept, dropped } = sanitize(result, watched);
+    state.recs = out; state.updated = new Date().toISOString(); ui.genre = 'ALL'; ui.showAll = {}; ui.openId = null;
+    save(); render();
+    setStatus(`Gotowe. ${kept} ${plural(kept, ['nowa propozycja', 'nowe propozycje', 'nowych propozycji'])}${dropped ? `, pominięto ${dropped} już obejrzanych` : ''}.`, 'ok');
+  } catch (err) {
+    setStatus(err.name === 'AbortError' ? 'Anulowano.' : err.message, err.name === 'AbortError' ? '' : 'err');
+  } finally { setBusy(false); abortCtl = null; }
+});
+
+/* ───────── Start ───────── */
+render();
+</script>
+</body>
+</html>
