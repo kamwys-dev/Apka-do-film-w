@@ -153,6 +153,11 @@
   .body::before { content: ""; position: absolute; left: -1px; top: 16px; bottom: 16px; border-left: 2px dashed var(--line); }
   .title { margin: 0; font: 600 20px/1.2 var(--serif); letter-spacing: -0.005em; }
   .head { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; }
+  .imdb { display:inline-block; padding:1px 7px; border-radius:6px; background:#f5c518; color:#111; font:700 12px/1.5 var(--sans); vertical-align:1px; }
+  .orig { margin: 2px 0 0; font-size: 13px; font-style: italic; color: var(--faint); }
+  .scores { display:flex; gap:6px; margin:8px 0 0; }
+  .meta { display:inline-block; padding:1px 7px; border-radius:6px; font:700 12px/1.5 var(--sans); color:#fff; }
+  .meta.g { background:#2e9e4f; } .meta.y { background:#c79a12; } .meta.r { background:#c0392b; }
   .dir { margin: 3px 0 0; font-size: 14px; color: var(--muted); }
   .note {
     margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: color-mix(in srgb, var(--text) 88%, transparent);
@@ -333,88 +338,88 @@
 /* ───────── Dane startowe ───────── */
 const DEFAULT_RECS = {
   WAR: { label: "War", films: [
-    { title: "Das Boot", year: 1981, director: "Wolfgang Petersen", note: "Klaustrofobiczny thriller z okrętu podwodnego — podobna intensywność co Full Metal Jacket", vod: ["Max"] },
-    { title: "Come and See", year: 1985, director: "Elem Klimov", note: "Najbardziej brutalne kino wojenne jakie powstało — radziecki film o inwazji na Białoruś", vod: [] },
-    { title: "Letters from Iwo Jima", year: 2006, director: "Clint Eastwood", note: "Perspektywa japońska II WŚ — te same walory co Saving Private Ryan z innego kąta", vod: [] },
-    { title: "Dunkirk", year: 2017, director: "Christopher Nolan", note: "Skoro masz Oppenheimer i The Dark Knight — brakuje Ci tego w kolekcji", vod: ["Max"] },
-    { title: "The Pacific", year: 2010, director: "HBO", note: "Jeśli Band of Brothers było 10/10 — musisz to zobaczyć", vod: ["Max"] },
-    { title: "Platoon", year: 1986, director: "Oliver Stone", note: "Oscar za najlepszy film — Vietnam z perspektywy szeregowego, surowy i autentyczny", vod: [] },
-    { title: "Hacksaw Ridge", year: 2016, director: "Mel Gibson", note: "Prawdziwa historia sanitariusza bez broni na Okinawie — sceny walki niesamowite", vod: ["Netflix"] },
-    { title: "Paths of Glory", year: 1957, director: "Stanley Kubrick", note: "Kubrick + I Wojna Światowa — skoro Full Metal Jacket było u Ciebie wysoko, obowiązek", vod: ["Mubi"] },
-    { title: "The Thin Red Line", year: 1998, director: "Terrence Malick", note: "Poetyckie, filozoficzne kino wojenne — kontrast do realizmu Saving Private Ryan", vod: [] },
-    { title: "Generation Kill", year: 2008, director: "HBO", note: "Serial od twórców The Wire — Irak 2003, cyniczny i realistyczny", vod: ["Max"] },
-    { title: "Fury", year: 2014, director: "David Ayer", note: "Brad Pitt w czołgu — brutalny realizm II WŚ bez epickiego patosu", vod: ["Netflix"] },
-    { title: "Restrepo", year: 2010, director: "Tim Hetherington", note: "Dokument — rok z żołnierzami w Afganistanie, najbardziej prawdziwe kino wojenne", vod: [] },
+    { title: "Das Boot", year: 1981, imdb: 8.3, pl: "Okręt", meta: 86, director: "Wolfgang Petersen", note: "Klaustrofobiczny thriller z okrętu podwodnego — podobna intensywność co Full Metal Jacket", vod: ["Max"] },
+    { title: "Come and See", year: 1985, imdb: 8.4, pl: "Idź i patrz", director: "Elem Klimov", note: "Najbardziej brutalne kino wojenne jakie powstało — radziecki film o inwazji na Białoruś", vod: [] },
+    { title: "Letters from Iwo Jima", year: 2006, imdb: 7.9, pl: "Listy z Iwo Jimy", meta: 89, director: "Clint Eastwood", note: "Perspektywa japońska II WŚ — te same walory co Saving Private Ryan z innego kąta", vod: [] },
+    { title: "Dunkirk", year: 2017, imdb: 7.8, pl: "Dunkierka", meta: 94, director: "Christopher Nolan", note: "Skoro masz Oppenheimer i The Dark Knight — brakuje Ci tego w kolekcji", vod: ["Max"] },
+    { title: "The Pacific", year: 2010, imdb: 8.3, pl: "Pacyfik", director: "HBO", note: "Jeśli Band of Brothers było 10/10 — musisz to zobaczyć", vod: ["Max"] },
+    { title: "Platoon", year: 1986, imdb: 8.1, pl: "Pluton", meta: 92, director: "Oliver Stone", note: "Oscar za najlepszy film — Vietnam z perspektywy szeregowego, surowy i autentyczny", vod: [] },
+    { title: "Hacksaw Ridge", year: 2016, imdb: 8.1, pl: "Przełęcz ocalonych", meta: 71, director: "Mel Gibson", note: "Prawdziwa historia sanitariusza bez broni na Okinawie — sceny walki niesamowite", vod: ["Netflix"] },
+    { title: "Paths of Glory", year: 1957, imdb: 8.4, pl: "Ścieżki chwały", director: "Stanley Kubrick", note: "Kubrick + I Wojna Światowa — skoro Full Metal Jacket było u Ciebie wysoko, obowiązek", vod: ["Mubi"] },
+    { title: "The Thin Red Line", year: 1998, imdb: 7.5, pl: "Cienka czerwona linia", meta: 78, director: "Terrence Malick", note: "Poetyckie, filozoficzne kino wojenne — kontrast do realizmu Saving Private Ryan", vod: [] },
+    { title: "Generation Kill", year: 2008, imdb: 8.4, director: "HBO", note: "Serial od twórców The Wire — Irak 2003, cyniczny i realistyczny", vod: ["Max"] },
+    { title: "Fury", year: 2014, imdb: 7.6, pl: "Furia", meta: 64, director: "David Ayer", note: "Brad Pitt w czołgu — brutalny realizm II WŚ bez epickiego patosu", vod: ["Netflix"] },
+    { title: "Restrepo", year: 2010, imdb: 7.5, meta: 82, director: "Tim Hetherington", note: "Dokument — rok z żołnierzami w Afganistanie, najbardziej prawdziwe kino wojenne", vod: [] },
   ]},
   CRIME: { label: "Crime", films: [
-    { title: "Donnie Brasco", year: 1997, director: "Mike Newell", note: "Al Pacino + Johnny Depp, undercover w mafii — gęsty klimat bliski The Sopranos", vod: [] },
-    { title: "Miller's Crossing", year: 1990, director: "Coen Brothers", note: "Skoro No Country for Old Men było 9/10 — to jest ich arcydzieło gangsterskie", vod: [] },
-    { title: "A Prophet", year: 2009, director: "Jacques Audiard", note: "Francuski odpowiednik The Wire — więzienna saga o wchodzeniu na szczyt", vod: ["Mubi"] },
-    { title: "Eastern Promises", year: 2007, director: "David Cronenberg", note: "Rosyjska mafia w Londynie — brutalny i elegancki jednocześnie", vod: [] },
-    { title: "Gomorrah", year: 2008, director: "Matteo Garrone", note: "Neapolitańska Kamorra — realistyczny jak City of God, ale we Włoszech", vod: ["Mubi"] },
-    { title: "The Friends of Eddie Coyle", year: 1973, director: "Peter Yates", note: "Zapomniane arcydzieło lat 70 — Robert Mitchum, brudny Boston, zero Hollywood", vod: [] },
-    { title: "Legend", year: 2015, director: "Brian Helgeland", note: "Tom Hardy gra obydwu braci Kray — londyńska mafia lat 60, bliskie Snatch klimatem", vod: ["Netflix"] },
-    { title: "Sexy Beast", year: 2000, director: "Jonathan Glazer", note: "Ben Kingsley jako najstraszniejszy gangster w historii kina — brytyjski i ostry", vod: [] },
-    { title: "Mesrine", year: 2008, director: "Jean-François Richet", note: "Dwuczęściowy epos o najgroźniejszym bandycie Europy — energia jak Scarface", vod: [] },
-    { title: "Animal Kingdom", year: 2010, director: "David Michôd", note: "Australijski odpowiednik The Sopranos — napięcie nie do zniesienia", vod: [] },
-    { title: "Killing Them Softly", year: 2012, director: "Andrew Dominik", note: "Brad Pitt, kryzys 2008 jako metafora — mroczny, inteligentny, niedoceniony", vod: [] },
-    { title: "The Drop", year: 2014, director: "Michaël R. Roskam", note: "Tom Hardy i Gandolfini w ostatniej roli — cichy, napięty, doskonały", vod: [] },
+    { title: "Donnie Brasco", year: 1997, imdb: 7.7, meta: 76, director: "Mike Newell", note: "Al Pacino + Johnny Depp, undercover w mafii — gęsty klimat bliski The Sopranos", vod: [] },
+    { title: "Miller's Crossing", year: 1990, imdb: 7.7, director: "Coen Brothers", note: "Skoro No Country for Old Men było 9/10 — to jest ich arcydzieło gangsterskie", vod: [] },
+    { title: "A Prophet", year: 2009, imdb: 7.8, pl: "Prorok", meta: 90, director: "Jacques Audiard", note: "Francuski odpowiednik The Wire — więzienna saga o wchodzeniu na szczyt", vod: ["Mubi"] },
+    { title: "Eastern Promises", year: 2007, imdb: 7.6, pl: "Wschodnie obietnice", meta: 82, director: "David Cronenberg", note: "Rosyjska mafia w Londynie — brutalny i elegancki jednocześnie", vod: [] },
+    { title: "Gomorrah", year: 2008, imdb: 7.0, pl: "Gomorra", meta: 77, director: "Matteo Garrone", note: "Neapolitańska Kamorra — realistyczny jak City of God, ale we Włoszech", vod: ["Mubi"] },
+    { title: "The Friends of Eddie Coyle", year: 1973, imdb: 7.5, director: "Peter Yates", note: "Zapomniane arcydzieło lat 70 — Robert Mitchum, brudny Boston, zero Hollywood", vod: [] },
+    { title: "Legend", year: 2015, imdb: 6.9, meta: 55, director: "Brian Helgeland", note: "Tom Hardy gra obydwu braci Kray — londyńska mafia lat 60, bliskie Snatch klimatem", vod: ["Netflix"] },
+    { title: "Sexy Beast", year: 2000, imdb: 7.2, pl: "Seksowna bestia", meta: 79, director: "Jonathan Glazer", note: "Ben Kingsley jako najstraszniejszy gangster w historii kina — brytyjski i ostry", vod: [] },
+    { title: "Mesrine", year: 2008, imdb: 7.5, pl: "Wróg publiczny numer 1", director: "Jean-François Richet", note: "Dwuczęściowy epos o najgroźniejszym bandycie Europy — energia jak Scarface", vod: [] },
+    { title: "Animal Kingdom", year: 2010, imdb: 7.2, pl: "Królestwo zwierząt", meta: 82, director: "David Michôd", note: "Australijski odpowiednik The Sopranos — napięcie nie do zniesienia", vod: [] },
+    { title: "Killing Them Softly", year: 2012, imdb: 6.2, pl: "Zabić jak należy", meta: 64, director: "Andrew Dominik", note: "Brad Pitt, kryzys 2008 jako metafora — mroczny, inteligentny, niedoceniony", vod: [] },
+    { title: "The Drop", year: 2014, imdb: 7.1, meta: 69, director: "Michaël R. Roskam", note: "Tom Hardy i Gandolfini w ostatniej roli — cichy, napięty, doskonały", vod: [] },
   ]},
   THRILLER: { label: "Thriller", films: [
-    { title: "Zodiac", year: 2007, director: "David Fincher", note: "Skoro Seven było 9/10 — dojrzały brat, obsesyjne śledztwo oparte na prawdziwej historii", vod: [] },
-    { title: "Prisoners", year: 2013, director: "Denis Villeneuve", note: "Mroczny, duszący — jeden z najlepszych thrillerów dekady", vod: ["Max", "Canal+"] },
-    { title: "Nightcrawler", year: 2014, director: "Dan Gilroy", note: "Jake Gyllenhaal w życiu najlepszej roli — LA nocą, niepokojąco wciągające", vod: ["Netflix"] },
-    { title: "Gone Girl", year: 2014, director: "David Fincher", note: "Manipulacyjne, czarne, inteligentne — Fincher w najlepszym wydaniu", vod: ["Disney+"] },
-    { title: "Sicario", year: 2015, director: "Denis Villeneuve", note: "War on drugs na granicy USA/Meksyk — klimatem bliski True Detective", vod: ["Canal+"] },
-    { title: "Enemy", year: 2013, director: "Denis Villeneuve", note: "Jake Gyllenhaal w podwójnej roli — Villeneuve w trybie Lynch/Kafki", vod: [] },
-    { title: "Wind River", year: 2017, director: "Taylor Sheridan", note: "Twórca Yellowstone w reżyserskim krześle — mroczny kryminał na rezerwacji Indian", vod: ["Amazon Prime Video"] },
-    { title: "The Wailing", year: 2016, director: "Na Hong-jin", note: "Koreański horror/thriller — jeśli Parasite był 9/10, to inny wymiar gatunku", vod: [] },
-    { title: "Uncut Gems", year: 2019, director: "Safdie Brothers", note: "Adam Sandler w roli życia — anxiety jako film, Safdie jak Scorsese na sterydach", vod: ["Netflix"] },
-    { title: "Calibre", year: 2018, director: "Matt Palmer", note: "Szkocki thriller o wypadku na polowaniu — napięcie jak u Villeneuve, mikrobudżet", vod: ["Netflix"] },
-    { title: "Breakdown", year: 1997, director: "Jonathan Mostow", note: "Zapomniana perła lat 90 — napięcie bez chwili oddechu od pierwszej sceny", vod: [] },
-    { title: "Bug", year: 2006, director: "William Friedkin", note: "Paranoiczny dramat w motelowym pokoju — twórca Egzorcysty w najlepszej formie", vod: [] },
+    { title: "Zodiac", year: 2007, imdb: 7.7, pl: "Zodiak", meta: 78, director: "David Fincher", note: "Skoro Seven było 9/10 — dojrzały brat, obsesyjne śledztwo oparte na prawdziwej historii", vod: [] },
+    { title: "Prisoners", year: 2013, imdb: 8.1, pl: "Labirynt", meta: 74, director: "Denis Villeneuve", note: "Mroczny, duszący — jeden z najlepszych thrillerów dekady", vod: ["Max", "Canal+"] },
+    { title: "Nightcrawler", year: 2014, imdb: 7.8, pl: "Wolny strzelec", meta: 76, director: "Dan Gilroy", note: "Jake Gyllenhaal w życiu najlepszej roli — LA nocą, niepokojąco wciągające", vod: ["Netflix"] },
+    { title: "Gone Girl", year: 2014, imdb: 8.1, pl: "Zaginiona dziewczyna", meta: 79, director: "David Fincher", note: "Manipulacyjne, czarne, inteligentne — Fincher w najlepszym wydaniu", vod: ["Disney+"] },
+    { title: "Sicario", year: 2015, imdb: 7.6, meta: 82, director: "Denis Villeneuve", note: "War on drugs na granicy USA/Meksyk — klimatem bliski True Detective", vod: ["Canal+"] },
+    { title: "Enemy", year: 2013, imdb: 6.9, pl: "Wróg", meta: 61, director: "Denis Villeneuve", note: "Jake Gyllenhaal w podwójnej roli — Villeneuve w trybie Lynch/Kafki", vod: [] },
+    { title: "Wind River", year: 2017, imdb: 7.7, meta: 73, director: "Taylor Sheridan", note: "Twórca Yellowstone w reżyserskim krześle — mroczny kryminał na rezerwacji Indian", vod: ["Amazon Prime Video"] },
+    { title: "The Wailing", year: 2016, imdb: 7.5, pl: "Lament", meta: 81, director: "Na Hong-jin", note: "Koreański horror/thriller — jeśli Parasite był 9/10, to inny wymiar gatunku", vod: [] },
+    { title: "Uncut Gems", year: 2019, imdb: 7.4, pl: "Kamienie szlachetne", meta: 84, director: "Safdie Brothers", note: "Adam Sandler w roli życia — anxiety jako film, Safdie jak Scorsese na sterydach", vod: ["Netflix"] },
+    { title: "Calibre", year: 2018, imdb: 6.4, director: "Matt Palmer", note: "Szkocki thriller o wypadku na polowaniu — napięcie jak u Villeneuve, mikrobudżet", vod: ["Netflix"] },
+    { title: "Breakdown", year: 1997, imdb: 6.9, director: "Jonathan Mostow", note: "Zapomniana perła lat 90 — napięcie bez chwili oddechu od pierwszej sceny", vod: [] },
+    { title: "Bug", year: 2006, imdb: 6.1, director: "William Friedkin", note: "Paranoiczny dramat w motelowym pokoju — twórca Egzorcysty w najlepszej formie", vod: [] },
   ]},
   DRAMA: { label: "Drama", films: [
-    { title: "Requiem for a Dream", year: 2000, director: "Darren Aronofsky", note: "Jeśli Fight Club i American Psycho były wysoko — to jest kolejny poziom", vod: ["Canal+"] },
-    { title: "The Master", year: 2012, director: "Paul Thomas Anderson", note: "Masz Boogie Nights i Licorice Pizza — brakuje Ci PTA w najlepszej formie", vod: ["Mubi"] },
-    { title: "A Separation", year: 2011, director: "Asghar Farhadi", note: "Irański film, Oscar — absolutnie wciągający dramat moralny", vod: ["Mubi"] },
-    { title: "Michael Clayton", year: 2007, director: "Tony Gilroy", note: "Corporate thriller z Clooneyem — klimat Network + The Firm", vod: ["Max"] },
-    { title: "12 Years a Slave", year: 2013, director: "Steve McQueen", note: "Brutalne, niekomfortowe, niezbędne — bliskie klimatem Twoim faworytom", vod: [] },
-    { title: "Amores Perros", year: 2000, director: "Alejandro González Iñárritu", note: "Meksykański odpowiednik Pulp Fiction — brutalne i piękne", vod: ["Mubi"] },
-    { title: "25th Hour", year: 2002, director: "Spike Lee", note: "Masz BlacKkKlansman wysoko — to najlepsza rzecz jaką Spike zrobił", vod: [] },
-    { title: "You Were Never Really Here", year: 2017, director: "Lynne Ramsay", note: "Joaquin Phoenix, 89 minut — jak Taxi Driver w XXI wieku", vod: ["Mubi"] },
-    { title: "Burning", year: 2018, director: "Lee Chang-dong", note: "Koreański dreszczowiec egzystencjalny — narastające napięcie, niezapomniane", vod: ["Mubi"] },
-    { title: "Hereditary", year: 2018, director: "Ari Aster", note: "Dramat rodzinny który zaczyna jako horror — Toni Collette w niesamowitej roli", vod: [] },
-    { title: "Elephant", year: 2003, director: "Gus Van Sant", note: "Palme d'Or — strzelanina w szkole pokazana bez sensacji, chłodna jak dokument", vod: ["Mubi"] },
-    { title: "In the Bedroom", year: 2001, director: "Todd Field", note: "Tragedia rodzinna i narastająca zemsta — jak Cormac McCarthy na ekranie", vod: [] },
+    { title: "Requiem for a Dream", year: 2000, imdb: 8.3, pl: "Requiem dla snu", meta: 68, director: "Darren Aronofsky", note: "Jeśli Fight Club i American Psycho były wysoko — to jest kolejny poziom", vod: ["Canal+"] },
+    { title: "The Master", year: 2012, imdb: 7.1, pl: "Mistrz", meta: 86, director: "Paul Thomas Anderson", note: "Masz Boogie Nights i Licorice Pizza — brakuje Ci PTA w najlepszej formie", vod: ["Mubi"] },
+    { title: "A Separation", year: 2011, imdb: 8.3, pl: "Rozstanie", meta: 95, director: "Asghar Farhadi", note: "Irański film, Oscar — absolutnie wciągający dramat moralny", vod: ["Mubi"] },
+    { title: "Michael Clayton", year: 2007, imdb: 7.2, meta: 82, director: "Tony Gilroy", note: "Corporate thriller z Clooneyem — klimat Network + The Firm", vod: ["Max"] },
+    { title: "12 Years a Slave", year: 2013, imdb: 8.1, pl: "Zniewolony", meta: 96, director: "Steve McQueen", note: "Brutalne, niekomfortowe, niezbędne — bliskie klimatem Twoim faworytom", vod: [] },
+    { title: "Amores Perros", year: 2000, imdb: 8.0, meta: 83, director: "Alejandro González Iñárritu", note: "Meksykański odpowiednik Pulp Fiction — brutalne i piękne", vod: ["Mubi"] },
+    { title: "25th Hour", year: 2002, imdb: 7.6, pl: "25. godzina", meta: 68, director: "Spike Lee", note: "Masz BlacKkKlansman wysoko — to najlepsza rzecz jaką Spike zrobił", vod: [] },
+    { title: "You Were Never Really Here", year: 2017, imdb: 6.8, pl: "Nigdy cię tu nie było", meta: 84, director: "Lynne Ramsay", note: "Joaquin Phoenix, 89 minut — jak Taxi Driver w XXI wieku", vod: ["Mubi"] },
+    { title: "Burning", year: 2018, imdb: 7.5, pl: "Płomienie", meta: 92, director: "Lee Chang-dong", note: "Koreański dreszczowiec egzystencjalny — narastające napięcie, niezapomniane", vod: ["Mubi"] },
+    { title: "Hereditary", year: 2018, imdb: 7.3, pl: "Dziedzictwo", meta: 87, director: "Ari Aster", note: "Dramat rodzinny który zaczyna jako horror — Toni Collette w niesamowitej roli", vod: [] },
+    { title: "Elephant", year: 2003, imdb: 7.1, pl: "Słoń", meta: 70, director: "Gus Van Sant", note: "Palme d'Or — strzelanina w szkole pokazana bez sensacji, chłodna jak dokument", vod: ["Mubi"] },
+    { title: "In the Bedroom", year: 2001, imdb: 7.5, pl: "W sypialni", meta: 83, director: "Todd Field", note: "Tragedia rodzinna i narastająca zemsta — jak Cormac McCarthy na ekranie", vod: [] },
   ]},
   COMEDY: { label: "Comedy", films: [
-    { title: "The Big Lebowski", year: 1998, director: "Coen Brothers", note: "Skoro In Bruges i Three Billboards wysoko — Coeni w trybie absurdalnym", vod: ["Canal+"] },
-    { title: "Adaptation", year: 2002, director: "Charlie Kaufman", note: "Meta-komedia o pisaniu scenariusza — podobny vibe co Punch-Drunk Love", vod: [] },
-    { title: "I, Tonya", year: 2017, director: "Craig Gillespie", note: "Mroczna komedia biograficzna — błyskotliwa narracja i świetna gra aktorska", vod: ["Amazon Prime Video"] },
-    { title: "Burn After Reading", year: 2008, director: "Coen Brothers", note: "Cyniczny, czarny humor — Coeni at their weirdest", vod: [] },
-    { title: "The Lobster", year: 2015, director: "Yorgos Lanthimos", note: "Skoro Poor Things było 9/10 — dystopijny czarny humor Lanthimosa w najczystszej formie", vod: ["Mubi"] },
-    { title: "The Death of Stalin", year: 2017, director: "Armando Iannucci", note: "Czarna komedia o śmierci Stalina — absurdalnie śmieszne, wybitnie napisane", vod: ["Canal+"] },
-    { title: "Four Lions", year: 2010, director: "Chris Morris", note: "Komedia o brytyjskich terrorystach — jeden z najśmieszniejszych filmów dekady", vod: [] },
-    { title: "Withnail and I", year: 1987, director: "Bruce Robinson", note: "Brytyjski klasyk kultu — dwóch bezrobotnych aktorów w Londynie lat 60", vod: [] },
-    { title: "Sorry to Bother You", year: 2018, director: "Boots Riley", note: "Surrealistyczna komedia o call center — w stylu Spike Lee, ale jeszcze dziwniejsza", vod: [] },
-    { title: "The Favourite", year: 2018, director: "Yorgos Lanthimos", note: "Dwór królewski XVIII w. jako pole bitwy — złośliwe i genialne", vod: ["Canal+"] },
-    { title: "Barton Fink", year: 1991, director: "Coen Brothers", note: "Pisarz w obskurnym hotelu — Coeni w trybie kafkowskim", vod: [] },
-    { title: "Bad Lieutenant", year: 1992, director: "Abel Ferrara", note: "Harvey Keitel w roli życia — czarny, bezkompromisowy, idealne dla Ciebie", vod: [] },
+    { title: "The Big Lebowski", year: 1998, imdb: 8.1, pl: "Big Lebowski", meta: 71, director: "Coen Brothers", note: "Skoro In Bruges i Three Billboards wysoko — Coeni w trybie absurdalnym", vod: ["Canal+"] },
+    { title: "Adaptation", year: 2002, imdb: 7.6, pl: "Adaptacja", meta: 83, director: "Charlie Kaufman", note: "Meta-komedia o pisaniu scenariusza — podobny vibe co Punch-Drunk Love", vod: [] },
+    { title: "I, Tonya", year: 2017, imdb: 7.5, pl: "Ja, Tonya", meta: 77, director: "Craig Gillespie", note: "Mroczna komedia biograficzna — błyskotliwa narracja i świetna gra aktorska", vod: ["Amazon Prime Video"] },
+    { title: "Burn After Reading", year: 2008, imdb: 7.0, pl: "Spalić po przeczytaniu", meta: 63, director: "Coen Brothers", note: "Cyniczny, czarny humor — Coeni at their weirdest", vod: [] },
+    { title: "The Lobster", year: 2015, imdb: 7.0, meta: 82, director: "Yorgos Lanthimos", note: "Skoro Poor Things było 9/10 — dystopijny czarny humor Lanthimosa w najczystszej formie", vod: ["Mubi"] },
+    { title: "The Death of Stalin", year: 2017, imdb: 7.3, pl: "Śmierć Stalina", meta: 88, director: "Armando Iannucci", note: "Czarna komedia o śmierci Stalina — absurdalnie śmieszne, wybitnie napisane", vod: ["Canal+"] },
+    { title: "Four Lions", year: 2010, imdb: 7.3, pl: "Cztery lwy", meta: 83, director: "Chris Morris", note: "Komedia o brytyjskich terrorystach — jeden z najśmieszniejszych filmów dekady", vod: [] },
+    { title: "Withnail and I", year: 1987, imdb: 7.2, pl: "Withnail i ja", director: "Bruce Robinson", note: "Brytyjski klasyk kultu — dwóch bezrobotnych aktorów w Londynie lat 60", vod: [] },
+    { title: "Sorry to Bother You", year: 2018, imdb: 6.9, meta: 80, director: "Boots Riley", note: "Surrealistyczna komedia o call center — w stylu Spike Lee, ale jeszcze dziwniejsza", vod: [] },
+    { title: "The Favourite", year: 2018, imdb: 7.5, pl: "Faworyta", meta: 90, director: "Yorgos Lanthimos", note: "Dwór królewski XVIII w. jako pole bitwy — złośliwe i genialne", vod: ["Canal+"] },
+    { title: "Barton Fink", year: 1991, imdb: 7.5, meta: 69, director: "Coen Brothers", note: "Pisarz w obskurnym hotelu — Coeni w trybie kafkowskim", vod: [] },
+    { title: "Bad Lieutenant", year: 1992, imdb: 7.1, pl: "Zły porucznik", director: "Abel Ferrara", note: "Harvey Keitel w roli życia — czarny, bezkompromisowy, idealne dla Ciebie", vod: [] },
   ]},
   BIOGRAPHY: { label: "Biography", films: [
-    { title: "Downfall", year: 2004, director: "Oliver Hirschbiegel", note: "Ostatnie dni Hitlera w bunkrze — niesamowita kreacja Bruno Ganza", vod: ["Canal+"] },
-    { title: "Frost/Nixon", year: 2008, director: "Ron Howard", note: "Polityczny pojedynek — scenariusz Petera Morgana (autor The Crown)", vod: [] },
-    { title: "The Insider", year: 1999, director: "Michael Mann", note: "Skoro Heat wysoko — Mann o whistleblowerze w Big Tobacco", vod: [] },
-    { title: "Carlos", year: 2010, director: "Olivier Assayas", note: "5-godzinny epos o terroryście Carlosie Szakalu — energia jak Narcos", vod: ["Mubi"] },
-    { title: "Spotlight", year: 2015, director: "Tom McCarthy", note: "Dziennikarskie śledztwo ws. pedofilii w Kościele — druzgocące jak The Wire", vod: ["Netflix"] },
-    { title: "Raging Bull", year: 1980, director: "Martin Scorsese", note: "Skoro GoodFellas było 9/10 — Scorsese w jeszcze ciemniejszym wydaniu", vod: ["Canal+"] },
-    { title: "Munich", year: 2005, director: "Steven Spielberg", note: "Zamach olimpijski 1972 — powściągliwy i zimny jak najlepszy Spielberg", vod: [] },
-    { title: "The Assassination of Jesse James", year: 2007, director: "Andrew Dominik", note: "Western-biografia, hipnotyczny — jeśli Deadwood i Yellowstone wysoko", vod: [] },
-    { title: "All the President's Men", year: 1976, director: "Alan J. Pakula", note: "Watergate od środka — klasyk dziennikarskiego thrilleru", vod: [] },
-    { title: "Capote", year: 2005, director: "Bennett Miller", note: "Philip Seymour Hoffman w roli życia — jak pisał Z zimną krwią i co go to kosztowało", vod: [] },
-    { title: "Foxcatcher", year: 2014, director: "Bennett Miller", note: "Steve Carell bez rozpoznania jako psychopatyczny miliarder — zimny i prawdziwy", vod: ["Canal+"] },
-    { title: "I, Daniel Blake", year: 2016, director: "Ken Loach", note: "Palme d'Or — brytyjski system socjalny miażdży zwykłego człowieka", vod: ["Mubi"] },
+    { title: "Downfall", year: 2004, imdb: 8.2, pl: "Upadek", meta: 82, director: "Oliver Hirschbiegel", note: "Ostatnie dni Hitlera w bunkrze — niesamowita kreacja Bruno Ganza", vod: ["Canal+"] },
+    { title: "Frost/Nixon", year: 2008, imdb: 7.7, meta: 80, director: "Ron Howard", note: "Polityczny pojedynek — scenariusz Petera Morgana (autor The Crown)", vod: [] },
+    { title: "The Insider", year: 1999, imdb: 7.8, pl: "Informator", meta: 84, director: "Michael Mann", note: "Skoro Heat wysoko — Mann o whistleblowerze w Big Tobacco", vod: [] },
+    { title: "Carlos", year: 2010, imdb: 7.9, director: "Olivier Assayas", note: "5-godzinny epos o terroryście Carlosie Szakalu — energia jak Narcos", vod: ["Mubi"] },
+    { title: "Spotlight", year: 2015, imdb: 8.1, meta: 93, director: "Tom McCarthy", note: "Dziennikarskie śledztwo ws. pedofilii w Kościele — druzgocące jak The Wire", vod: ["Netflix"] },
+    { title: "Raging Bull", year: 1980, imdb: 8.1, pl: "Wściekły byk", meta: 89, director: "Martin Scorsese", note: "Skoro GoodFellas było 9/10 — Scorsese w jeszcze ciemniejszym wydaniu", vod: ["Canal+"] },
+    { title: "Munich", year: 2005, imdb: 7.5, pl: "Monachium", meta: 74, director: "Steven Spielberg", note: "Zamach olimpijski 1972 — powściągliwy i zimny jak najlepszy Spielberg", vod: [] },
+    { title: "The Assassination of Jesse James", year: 2007, imdb: 7.5, pl: "Zabójstwo Jesse'a Jamesa przez tchórzliwego Roberta Forda", meta: 68, director: "Andrew Dominik", note: "Western-biografia, hipnotyczny — jeśli Deadwood i Yellowstone wysoko", vod: [] },
+    { title: "All the President's Men", year: 1976, imdb: 7.9, pl: "Wszyscy ludzie prezydenta", meta: 84, director: "Alan J. Pakula", note: "Watergate od środka — klasyk dziennikarskiego thrilleru", vod: [] },
+    { title: "Capote", year: 2005, imdb: 7.3, meta: 88, director: "Bennett Miller", note: "Philip Seymour Hoffman w roli życia — jak pisał Z zimną krwią i co go to kosztowało", vod: [] },
+    { title: "Foxcatcher", year: 2014, imdb: 7.0, meta: 82, director: "Bennett Miller", note: "Steve Carell bez rozpoznania jako psychopatyczny miliarder — zimny i prawdziwy", vod: ["Canal+"] },
+    { title: "I, Daniel Blake", year: 2016, imdb: 7.6, pl: "Ja, Daniel Blake", meta: 77, director: "Ken Loach", note: "Palme d'Or — brytyjski system socjalny miażdży zwykłego człowieka", vod: ["Mubi"] },
   ]},
 };
 
@@ -511,7 +516,7 @@ function allFilms() {
     for (const f of v.films || []) out.push({ ...f, genre: g, genreLabel: genreLabel(g, v.label), id: slug(f.title) });
   return out;
 }
-const snapshot = f => ({ title: f.title, year: f.year, director: f.director, note: f.note, vod: f.vod || [], genre: f.genre, genreLabel: f.genreLabel });
+const snapshot = f => ({ title: f.title, pl: f.pl, imdb: f.imdb, meta: f.meta, year: f.year, director: f.director, note: f.note, vod: f.vod || [], genre: f.genre, genreLabel: f.genreLabel });
 function findFilm(id) {
   const m = state.marks[id];
   if (m && m.film) return { ...m.film, id, genreLabel: genreLabel(m.film.genre, m.film.genreLabel) };
@@ -521,7 +526,7 @@ const mineOk = f => (f.vod || []).some(p => state.platforms.includes(p));
 const passes = f => {
   if (ui.onlyMine && !mineOk(f)) return false;
   const q = fold(ui.query.trim());
-  return !q || fold(`${f.title} ${f.director} ${f.note}`).includes(q);
+  return !q || fold(`${f.title} ${f.pl || ''} ${f.director} ${f.note}`).includes(q);
 };
 function counts() {
   const todo = allFilms().filter(f => !state.marks[f.id]).length;
@@ -549,7 +554,7 @@ function act(id, action) {
     else state.marks[id] = { status: action, ts: Date.now(), film: snapshot(f) };
     if (ui.openId === id) ui.openId = null;
     save(); render();
-    toast(`„${f.title}” ${ACT_MSG[action]}`, () => {
+    toast(`„${f.pl || f.title}” ${ACT_MSG[action]}`, () => {
       if (prev) state.marks[id] = prev; else delete state.marks[id];
       save(); render();
     });
@@ -570,6 +575,12 @@ function setOpen(id) {
 }
 
 /* ───────── Widok ───────── */
+function scoresHtml(f) {
+  const a = [];
+  if (f.imdb) a.push(`<span class="imdb" title="Ocena IMDb (przybliżona)">IMDb ${esc(Number(f.imdb).toFixed(1))}</span>`);
+  if (f.meta) a.push(`<span class="meta ${f.meta >= 61 ? 'g' : f.meta >= 40 ? 'y' : 'r'}" title="Metascore (przybliżony)">Metascore ${esc(String(f.meta))}</span>`);
+  return a.length ? `<div class="scores">${a.join('')}</div>` : '';
+}
 function vodPills(f) {
   if (!f.vod || !f.vod.length) return '<li class="vod-none">Brak w polskich serwisach</li>';
   return f.vod.map(p => {
@@ -592,8 +603,8 @@ function ticketHTML(f, tab, opts = {}) {
   return `<article class="ticket${opts.pick ? ' pick-ticket' : ''}" data-id="${esc(f.id)}" data-open="${open}" style="--g:${gColor(g)}">
     <div class="stub"><span class="yr">${esc(f.year || '–')}</span><span class="gn">${esc(f.genreLabel || genreLabel(g))}</span></div>
     <div class="body">
-      <h3 class="title"><button class="head" type="button" aria-expanded="${open}">${esc(f.title)}</button></h3>
-      <p class="dir">${f.director ? 'reż. ' + esc(f.director) : ''}</p>
+      <h3 class="title"><button class="head" type="button" aria-expanded="${open}">${esc(f.pl || f.title)}</button></h3>${f.pl ? `<p class="orig">${esc(f.title)}</p>` : ''}
+      <p class="dir">${f.director ? 'reż. ' + esc(f.director) : ''}</p>${scoresHtml(f)}
       <p class="note">${esc(f.note)}</p>
       <ul class="vod">${vodPills(f)}</ul>
       <div class="more"><div class="more-in"${open ? '' : ' inert'}>
@@ -875,11 +886,13 @@ ZASADY
 1. Żaden tytuł z listy wykluczonych.
 2. Propozycje mają trafiać w gust TEGO widza, a nie w ogólną listę „najlepszych filmów”. Chętnie sięgaj po kino europejskie, azjatyckie i niezależne, jeśli pasuje do profilu.
 3. "note": jedno zdanie po polsku, konkretne uzasadnienie dla tego widza.
-4. "vod": kompletna lista polskich serwisów z subskrypcją, w których tytuł jest dostępny. Dozwolone nazwy: ${Object.keys(PLATFORMS).join(', ')}. Jeśli nie masz pewności albo tytułu nie ma w żadnym z nich, wpisz [].
-5. "key": angielska nazwa gatunku wielkimi literami (np. CRIME, WAR, SCI-FI), "label": nazwa po angielsku.
+4. "pl": polski tytuł dystrybucyjny, jeśli film ma oficjalny polski tytuł różny od oryginału (w przeciwnym razie pusty ciąg).
+5. "imdb": przybliżona ocena IMDb (liczba z jedną cyfrą po przecinku, np. 7.8; jeśli nie wiesz — pomiń pole).
+6. "vod": kompletna lista polskich serwisów z subskrypcją, w których tytuł jest dostępny. Dozwolone nazwy: ${Object.keys(PLATFORMS).join(', ')}. Jeśli nie masz pewności albo tytułu nie ma w żadnym z nich, wpisz [].
+7. "key": angielska nazwa gatunku wielkimi literami (np. CRIME, WAR, SCI-FI), "label": nazwa po angielsku.
 
 Odpowiedz wyłącznie obiektem JSON, bez markdown i bez komentarzy:
-{"genres":[{"key":"CRIME","label":"Crime","films":[{"title":"","year":2000,"director":"","note":"","vod":["Netflix"]}]}]}`;
+{"genres":[{"key":"CRIME","label":"Crime","films":[{"title":"","year":2000,"director":"","note":"","pl":"","imdb":7.8,"meta":75,"vod":["Netflix"]}]}]}`;
 }
 
 async function askClaude(prompt, signal) {
@@ -913,7 +926,7 @@ function sanitize(result, exclude) {
       if (!title || seenIds.has(id)) continue;
       if (exclude.has(id)) { dropped++; continue; }
       seenIds.add(id); kept++;
-      films.push({ title, year: parseInt(f.year) || '', director: String(f.director || ''), note: String(f.note || ''), vod: (Array.isArray(f.vod) ? f.vod : []).filter(p => PLATFORMS[p]) });
+      films.push({ title, year: parseInt(f.year) || '', director: String(f.director || ''), note: String(f.note || ''), pl: String(f.pl || '').trim() || undefined, meta: (v => v >= 1 && v <= 100 ? Math.round(v) : undefined)(parseFloat(f.meta)), imdb: (v => v >= 1 && v <= 10 ? Math.round(v*10)/10 : undefined)(parseFloat(f.imdb)), vod: (Array.isArray(f.vod) ? f.vod : []).filter(p => PLATFORMS[p]) });
     }
     if (films.length) out[key] = { label: String(g.label || key), films };
   }
